@@ -4,104 +4,116 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#263b32">
-  <meta name="description" content="Кабелевск — город странных находок и больших приключений.">
-  <title>Кабелевск — город находок</title>
+  <meta name="description" content="Кабелевск — город находок Анатолия Шнура.">
+  <title>Кабелевск</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <button class="icon-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
-      <a class="brand" href="#" data-page="home"><span class="brand-mark">🔌</span><span>КАБЕЛЕВСК</span></a>
-      <button class="balance" id="balanceBtn" aria-label="Баланс"><span id="balance">325</span><span>🔸</span></button>
-    </header>
-
-    <main id="app">
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow">ГОРОД СТРАННЫХ НАХОДОК</span>
-            <h1>Здесь даже<br>гвозди с историей</h1>
-            <p>Загляни в Вилкошко. Вдруг сегодня удача решила подружиться с Анатолием?</p>
-            <button class="primary-btn" data-page="basket">Заглянуть в Вилкошко <span>→</span></button>
-          </div>
-          <div class="hero-art" aria-label="Корзина с находками">
-            <div class="sun-disc"></div><div class="spark s1">✦</div><div class="spark s2">✧</div>
-            <div class="basket-emoji">🧺</div><div class="find-emoji">🔌</div>
-            <div class="hero-tag">СЕЗОН<br><b>ЗИМНИЙ</b></div>
-          </div>
-        </div>
-
-        <div class="stats-row">
-          <div class="stat-card"><span>🏆</span><div><small>ДЖЕКПОТ ДНЯ</small><b>Золотая вилка</b></div></div>
-          <div class="stat-card"><span>⏳</span><div><small>ДО ИТОГОВ</small><b>6 дней</b></div></div>
-        </div>
-
-        <div class="section-head"><div><span class="eyebrow">ЧЕМ ЗАНЯТЬСЯ</span><h2>Игры Кабелевска</h2></div><span class="section-mark">✳</span></div>
-        <div class="game-grid">
-          <button class="game-card game-basket" data-page="basket"><span class="game-icon">🧺</span><b>Вилкошко</b><small>Ищи находки</small><span class="card-arrow">↗</span></button>
-          <button class="game-card game-tasks" data-page="tasks"><span class="game-icon">🧩</span><b>Задания</b><small>Делай дела</small><span class="card-arrow">↗</span></button>
-          <button class="game-card game-draws" data-page="draws"><span class="game-icon">🎁</span><b>Розыгрыши</b><small>Испытай удачу</small><span class="card-arrow">↗</span></button>
-          <button class="game-card game-results" data-page="results"><span class="game-icon">🚩</span><b>Итоги</b><small>Кто отличился</small><span class="card-arrow">↗</span></button>
-        </div>
-
-        <div class="section-head offers-head"><div><span class="eyebrow">ГОРОДСКАЯ ВИТРИНА</span><h2>Находки и предложения</h2></div><button class="text-btn" data-page="rewards">Все →</button></div>
-        <div class="offer-grid">
-          <article class="offer-card"><div class="offer-art">☕</div><span class="offer-label">ОТ ГОРОДСКОЙ ЧАЙНОЙ</span><b>Чай для долгих наблюдений</b><small>Особая находка недели</small></article>
-          <article class="offer-card"><div class="offer-art">🛠️</div><span class="offer-label">ИЗ МАСТЕРСКОЙ</span><b>Набор полезных мелочей</b><small>Для настоящего мастера</small></article>
-        </div>
-        <p class="demo-note">Демонстрационная версия Кабелевска. Игровые кабелёчки и находки пока учебные.</p>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Меню">☰</button>
+    <button class="city-title" data-page="home">Кабелевск</button>
+    <button class="icon-btn" id="refreshBtn" aria-label="Обновить">⟳</button>
+  </header>
+  <main id="app">
+    <section class="page active" id="page-home">
+      <div class="wallet-row">
+        <button class="wallet-pill" id="balanceBtn"><span id="balance">325</span> <span>🔌</span></button>
+        <button class="wallet-pill" data-page="rewards">🎁 Находки</button>
+      </div>
+      <section class="home-banner">
+        <div class="banner-copy"><span class="eyebrow">СЕЗОН В КАБЕЛЕВСКЕ</span><h1>Большая охота<br>за находками</h1><p>Анатолий уже всё осмотрел. Теперь твоя очередь.</p></div>
+        <div class="banner-art"><span class="basket-art">🧺</span><span class="plug-art">🔌</span><span class="banner-sticker">СЕЗОН<br><b>ОТКРЫТ</b></span></div>
       </section>
+      <div class="jackpot-row">
+        <article class="jackpot-card"><small>ДЖЕКПОТ СЕЗОНА</small><b>🏆 Золотая вилка</b><span>Главная находка Кабелевска</span></article>
+        <article class="jackpot-card timer-card"><small>ДО ИТОГОВ</small><b id="homeCountdown">23:59:59</b><span>Успей принять участие</span></article>
+      </div>
+      <button class="primary-btn home-play" data-page="basket">Открыть Вилкошко <span>→</span></button>
+      <div class="section-head"><div><span class="eyebrow">ИГРОВЫЕ РАЗДЕЛЫ</span><h2>Кабелевск</h2></div></div>
+      <div class="game-grid">
+        <button class="game-card" data-page="basket"><span class="game-icon">🧺</span><b>Вилкошко</b><small>Открывай находки</small><span class="card-arrow">›</span></button>
+        <button class="game-card" data-page="tasks"><span class="game-icon">📋</span><b>Задания</b><small>Зарабатывай кабели</small><span class="card-arrow">›</span></button>
+        <button class="game-card" data-page="draws"><span class="game-icon">🎟️</span><b>Розыгрыши</b><small>Участвуй в событиях</small><span class="card-arrow">›</span></button>
+        <button class="game-card" data-page="results"><span class="game-icon">🏆</span><b>Итоги</b><small>Смотри результаты</small><span class="card-arrow">›</span></button>
+      </div>
+      <div class="section-head"><div><span class="eyebrow">ГОРОДСКАЯ ВИТРИНА</span><h2>Предложения дня</h2></div><button class="text-btn" data-page="catalog">Все →</button></div>
+      <div class="offer-strip">
+        <article class="offer-mini"><span>☕</span><b>Чай за 1 кабель</b><small>Предложение дня</small></article>
+        <article class="offer-mini"><span>🧰</span><b>Набор мастера</b><small>Особая находка</small></article>
+      </div>
+    </section>
 
-      <section class="page" id="page-basket">
-        <div class="subnav"><button class="back-btn" data-page="home">←</button><b>Вилкошко</b><button class="subnav-action" data-page="rewards">🎁 Мои находки</button></div>
-        <div class="page-intro"><span class="eyebrow">ГЛАВНАЯ ИГРА</span><h1>Что сегодня<br>в корзинке?</h1><p>Одна попытка в день — за счёт города. Остальные стоят кабелёчков.</p></div>
-        <div class="basket-stage"><div class="stage-glow"></div><div class="basket-big">🧺</div><div class="stage-cable">🔌</div><div class="stage-caption">ВИЛКОШКО КАБЕЛЕВСКА</div></div>
-        <div class="attempt-panel"><div><small>ТВОЙ БАЛАНС</small><b><span id="basketBalance">325</span> 🔸</b></div><div><small>СЛЕДУЮЩАЯ ПОПЫТКА</small><b>Сейчас доступна</b></div></div>
-        <button class="primary-btn full-btn" id="tryBtn">Открыть Вилкошко <span>→</span></button>
-        <p class="hint">Первая попытка бесплатная. Следующая — 5 кабелёчков.</p>
-        <div id="resultBox" class="result-box" hidden></div>
-        <div class="section-head"><div><span class="eyebrow">ЧТО МОЖЕТ ПОПАСТЬСЯ</span><h2>Возможные находки</h2></div></div>
-        <div class="loot-list"><div>🫙 <span>Пустая банка</span><small>Бывает и такое</small></div><div>🔸 <span>Кабелёчки</span><small>Пополнение баланса</small></div><div>🔩 <span>Ржавый гвоздь</span><small>Ценная городская реликвия</small></div><div>✨ <span>Золотая вилка</span><small>Редкая находка</small></div></div>
-      </section>
+    <section class="page" id="page-basket">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><button class="refresh-btn" id="basketRefresh">⟳</button></div>
+      <div class="wallet-row compact"><button class="wallet-pill" id="basketBalanceBtn"><span id="basketBalance">325</span> 🔌</button><button class="wallet-pill" data-page="rewards">🎁 Находки</button></div>
+      <h1 class="screen-heading">ВИЛКОШКО</h1>
+      <div class="basket-promo">
+        <div class="promo-copy"><span class="eyebrow">ТВОЯ УДАЧА СЕГОДНЯ</span><h2 id="attemptHeadline">Попробуй найти<br>что-нибудь ценное</h2><p id="attemptDescription">Первая попытка каждый день бесплатная. Следующие — за кабелёчки.</p></div>
+        <div class="promo-jar"><span>🫙</span><b>🔌</b></div>
+      </div>
+      <button class="primary-btn full-btn" id="tryBtn">Открыть Вилкошко <span>→</span></button>
+      <p class="hint" id="attemptHint">Бесплатная попытка — 1 раз в день, следующие — за 5 кабелёчков</p>
+      <div id="resultBox" class="result-box" hidden></div>
+      <div class="section-head"><div><span class="eyebrow">ВОЗМОЖНЫЕ НАХОДКИ</span><h2>Что можно найти</h2></div><button class="text-btn" data-page="catalog">Все призы →</button></div>
+      <div class="prize-grid small-prizes">
+        <article class="prize-card"><div class="prize-image">🫙</div><b>Пустая банка</b></article>
+        <article class="prize-card"><div class="prize-image">🔌</div><b>Кабелёчки</b></article>
+        <article class="prize-card"><div class="prize-image">🔩</div><b>Ржавый гвоздь</b></article>
+        <article class="prize-card"><div class="prize-image">✨</div><b>Золотая вилка</b></article>
+      </div>
+    </section>
 
-      <section class="page" id="page-tasks">
-        <div class="subnav"><button class="back-btn" data-page="home">←</button><b>Задания</b><span></span></div>
-        <div class="page-intro"><span class="eyebrow">ПОРУЧЕНИЯ ГОРОДА</span><h1>Есть минутка?<br>Есть задание!</h1><p>Выполняй небольшие поручения и пополняй запас кабелёчков.</p></div>
-        <div class="task-list"><article class="task-card"><span>👀</span><div><b>Осмотреть окрестности</b><small>Загляни в городскую витрину</small><em>+3 🔸</em></div><button class="task-action" data-task="0">Взять</button></article><article class="task-card"><span>📜</span><div><b>Прочитать объявление</b><small>Узнай, что нового в Кабелевске</small><em>+5 🔸</em></div><button class="task-action" data-task="1">Взять</button></article><article class="task-card"><span>🔌</span><div><b>Поздороваться с Анатолием</b><small>Он всё равно уже наблюдает</small><em>+7 🔸</em></div><button class="task-action" data-task="2">Взять</button></article></div>
-      </section>
+    <section class="page" id="page-catalog">
+      <div class="subnav"><button class="back-btn" data-page="basket">‹</button><b>Кабелевск</b><button class="refresh-btn" id="catalogRefresh">⟳</button></div>
+      <h1 class="screen-heading">ПРИЗЫ ИЗ ВИЛКОШКА</h1>
+      <button class="your-prizes-link" data-page="rewards"><span>🎁</span><b>Ваши находки</b><span class="chevron">›</span></button>
+      <div class="prize-grid" id="catalogGrid">
+        <article class="prize-card"><div class="prize-image">📱<span class="sticker">-90%</span></div><b>Скидка на телефон</b></article>
+        <article class="prize-card"><div class="prize-image">🧺</div><b>Годовая подписка на чудеса</b></article>
+        <article class="prize-card"><div class="prize-image">🚗<span class="sticker">ВОЛГА</span></div><b>Автомобиль Кабелевска</b></article>
+        <article class="prize-card"><div class="prize-image">🍵<span class="sticker">1 🔌</span></div><b>Чай за 1 кабель</b></article>
+        <article class="prize-card"><div class="prize-image">🧼<span class="sticker">1 🔌</span></div><b>Бытовая химия за 1 кабель</b></article>
+        <article class="prize-card"><div class="prize-image">🍚<span class="sticker">1 🔌</span></div><b>Крупы за 1 кабель</b></article>
+        <article class="prize-card"><div class="prize-image">🧰</div><b>Набор инструментов</b></article>
+        <article class="prize-card"><div class="prize-image">🔋</div><b>Запас энергии</b></article>
+      </div>
+    </section>
 
-      <section class="page" id="page-draws">
-        <div class="subnav"><button class="back-btn" data-page="home">←</button><b>Розыгрыши</b><span></span></div>
-        <div class="page-intro"><span class="eyebrow">СОБЫТИЯ ГОРОДА</span><h1>Большая удача<br>любит компанию</h1><p>Здесь будут городские розыгрыши, сроки участия и условия.</p></div>
-        <article class="draw-card"><div class="draw-art">🏆</div><div class="draw-copy"><span class="eyebrow">СЕЗОННЫЙ РОЗЫГРЫШ</span><h2>Золотая вилка Кабелевска</h2><p>Главная легендарная находка сезона.</p><span class="draw-status">Скоро объявим участников</span></div></article>
-        <div class="empty-state">🎟️<b>Новые розыгрыши уже готовятся</b><small>Заглядывай сюда — город любит сюрпризы.</small></div>
-      </section>
+    <section class="page" id="page-rewards">
+      <div class="subnav"><button class="back-btn" data-page="catalog">‹</button><b>Кабелевск</b><button class="refresh-btn" id="rewardsRefresh">⟳</button></div>
+      <h1 class="screen-heading">ВАШИ НАХОДКИ</h1>
+      <div id="myLoot" class="personal-prizes"></div>
+    </section>
 
-      <section class="page" id="page-results">
-        <div class="subnav"><button class="back-btn" data-page="home">←</button><b>Итоги</b><span></span></div>
-        <div class="page-intro"><span class="eyebrow">ЛЕТОПИСЬ УДАЧИ</span><h1>Кто сегодня<br>вошёл в историю?</h1><p>Здесь появятся результаты завершённых розыгрышей и событий.</p></div>
-        <div class="empty-state">🚩<b>Пока без победителей</b><small>Первая глава истории Кабелевска ещё впереди.</small></div>
-      </section>
+    <section class="page" id="page-tasks">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><span></span></div>
+      <h1 class="screen-heading">ЗАДАНИЯ</h1>
+      <div class="task-list">
+        <article class="task-card"><span>👀</span><div><b>Осмотреть окрестности</b><small>Загляни в городскую витрину</small><em>+3 🔌</em></div><button class="task-action" data-task="0">Взять</button></article>
+        <article class="task-card"><span>📜</span><div><b>Прочитать объявление</b><small>Узнай городские новости</small><em>+5 🔌</em></div><button class="task-action" data-task="1">Взять</button></article>
+        <article class="task-card"><span>🔌</span><div><b>Поздороваться с Анатолием</b><small>Он уже проводит наблюдения</small><em>+7 🔌</em></div><button class="task-action" data-task="2">Взять</button></article>
+      </div>
+    </section>
 
-      <section class="page" id="page-rewards">
-        <div class="subnav"><button class="back-btn" data-page="home">←</button><b>Ваши находки</b><span></span></div>
-        <div class="page-intro"><span class="eyebrow">ЛИЧНАЯ КОЛЛЕКЦИЯ</span><h1>Что удалось<br>добыть</h1><p>Полученные предметы и награды будут храниться здесь.</p></div>
-        <div id="myLoot" class="empty-state">🎒<b>Корзинка пока пуста</b><small>Попробуй удачу в Вилкошке.</small></div>
-      </section>
-    </main>
+    <section class="page" id="page-draws">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><span></span></div>
+      <h1 class="screen-heading">РОЗЫГРЫШИ</h1>
+      <article class="draw-card"><div class="draw-art">🏆</div><div><small>СЕЗОННЫЙ РОЗЫГРЫШ</small><h2>Золотая вилка Кабелевска</h2><p>Главная легендарная находка сезона</p><b>Участие скоро откроется</b></div></article>
+      <div class="empty-state">🎟️<b>Новые розыгрыши готовятся</b><small>Следи за объявлениями города</small></div>
+    </section>
 
-    <nav class="bottom-nav" aria-label="Основная навигация">
-      <button class="nav-item active" data-page="home"><span>⌂</span>Город</button>
-      <button class="nav-item" data-page="basket"><span>🧺</span>Вилкошко</button>
-      <button class="nav-item" data-page="tasks"><span>✳</span>Задания</button>
-      <button class="nav-item" data-page="rewards"><span>🎒</span>Находки</button>
-    </nav>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+    <section class="page" id="page-results">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><span></span></div>
+      <h1 class="screen-heading">ИТОГИ</h1>
+      <div class="empty-state">🏆<b>Пока нет завершённых розыгрышей</b><small>Здесь появятся победители и результаты</small></div>
+    </section>
+  </main>
+  <nav class="bottom-nav"><button data-page="home" class="active">⌂<small>Город</small></button><button data-page="basket">🧺<small>Вилкошко</small></button><button data-page="catalog">🎁<small>Призы</small></button><button data-page="rewards">🎒<small>Находки</small></button></nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
