@@ -1,10 +1,11 @@
 const pages=["home","basket","tasks","draws","results","rewards"];
 let balance=Number(localStorage.getItem("kabBalance")||325);
 let loot=JSON.parse(localStorage.getItem("kabLoot")||"[]");
-let freeUsed=localStorage.getItem("kabFreeUsed")==="yes";
+const today=new Date().toISOString().slice(0,10);
+let freeUsed=localStorage.getItem("kabFreeDate")===today;
 const outcomes=[{icon:"🫙",name:"Пустая банка",detail:"Сегодня корзинка решила пошутить."},{icon:"🔸",name:"7 кабелёчков",detail:"Баланс пополнен!"},{icon:"🔩",name:"Ржавый гвоздь",detail:"Городская реликвия. Береги его."},{icon:"🪙",name:"3 кабелёчка",detail:"Небольшая, но приятная находка."},{icon:"✨",name:"Золотая вилка",detail:"Редкая находка! Анатолий одобрительно молчит."}];
 const $=s=>document.querySelector(s);
-function save(){localStorage.setItem("kabBalance",balance);localStorage.setItem("kabLoot",JSON.stringify(loot));localStorage.setItem("kabFreeUsed",freeUsed?"yes":"no");$("#balance").textContent=balance;$("#basketBalance").textContent=balance}
+function save(){localStorage.setItem("kabBalance",balance);localStorage.setItem("kabLoot",JSON.stringify(loot));localStorage.setItem("kabFreeDate",freeUsed?today:(localStorage.getItem("kabFreeDate")||""));$("#balance").textContent=balance;$("#basketBalance").textContent=balance}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300)}
 function showPage(name){if(!pages.includes(name))name="home";pages.forEach(p=>$("#page-"+p).classList.toggle("active",p===name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.classList.contains("nav-item")&&b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="rewards")renderLoot()}
 document.addEventListener("click",e=>{const target=e.target.closest("[data-page]");if(target){e.preventDefault();showPage(target.dataset.page)}});
