@@ -1,5 +1,6 @@
 name: Build Kabalevsk APK
 
+# Build from the latest branch revision, including the legacy launcher drawable.
 on:
   push:
     branches:
