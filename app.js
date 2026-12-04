@@ -1,28 +1,22 @@
-const pages=["home","basket","tasks","draws","results","rewards"];
+const pages=["home","basket","catalog","rewards","tasks","draws","results"];
 let balance=Number(localStorage.getItem("kabBalance")||325);
 let loot=JSON.parse(localStorage.getItem("kabLoot")||"[]");
-const today=new Date().toISOString().slice(0,10);
+const today=new Date().toLocaleDateString("en-CA");
 let freeUsed=localStorage.getItem("kabFreeDate")===today;
-const outcomes=[{icon:"🫙",name:"Пустая банка",detail:"Сегодня корзинка решила пошутить."},{icon:"🔸",name:"7 кабелёчков",detail:"Баланс пополнен!"},{icon:"🔩",name:"Ржавый гвоздь",detail:"Городская реликвия. Береги его."},{icon:"🪙",name:"3 кабелёчка",detail:"Небольшая, но приятная находка."},{icon:"✨",name:"Золотая вилка",detail:"Редкая находка! Анатолий одобрительно молчит."}];
+const outcomes=[{icon:"🫙",name:"Пустая банка",detail:"Сегодня Вилкошко решило пошутить."},{icon:"🔌",name:"7 кабелёчков",detail:"Баланс пополнен!"},{icon:"🔩",name:"Ржавый гвоздь",detail:"Городская реликвия. Береги его."},{icon:"🔌",name:"3 кабелёчка",detail:"Небольшая, но приятная находка."},{icon:"✨",name:"Золотая вилка",detail:"Редкая находка! Анатолий одобрительно молчит."}];
 const $=s=>document.querySelector(s);
-function save(){localStorage.setItem("kabBalance",balance);localStorage.setItem("kabLoot",JSON.stringify(loot));localStorage.setItem("kabFreeDate",freeUsed?today:(localStorage.getItem("kabFreeDate")||""));$("#balance").textContent=balance;$("#basketBalance").textContent=balance}
-function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300)}
-function showPage(name){if(!pages.includes(name))name="home";pages.forEach(p=>$("#page-"+p).classList.toggle("active",p===name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.classList.contains("nav-item")&&b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="rewards")renderLoot()}
-document.addEventListener("click",e=>{const target=e.target.closest("[data-page]");if(target){e.preventDefault();showPage(target.dataset.page)}});
-$("#menuBtn").addEventListener("click",()=>toast("Городское меню скоро откроется"));
-$("#balanceBtn").addEventListener("click",()=>toast("Кабелёчки — игровая валюта Кабелевска"));
-$("#tryBtn").addEventListener("click",()=>{
- const cost=freeUsed?5:0;
- if(balance<cost){toast("Не хватает кабелёчков");return}
- if(cost)balance-=cost;else freeUsed=true;
- const item=outcomes[Math.floor(Math.random()*outcomes.length)];
- if(item.name.includes("кабелёчков")){const n=Number(item.name.match(/\d+/)[0]);balance+=n}
- else if(item.name!=="Пустая банка")loot.unshift({...item,date:new Date().toLocaleDateString("ru-RU")});
- save();
- const box=$("#resultBox");box.hidden=false;box.innerHTML="<span style='font-size:38px'>"+item.icon+"</span><strong>"+item.name+"</strong><span>"+item.detail+"</span>";
- $("#tryBtn").textContent="Попробовать ещё · 5 🔸";
- toast("Вилкошко открыто!");
-});
-document.querySelectorAll(".task-action").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.done){toast("Это задание уже выполнено");return}const rewards=[3,5,7];balance+=rewards[Number(btn.dataset.task)];btn.dataset.done="yes";btn.textContent="Готово ✓";btn.disabled=true;save();toast("Получено "+rewards[Number(btn.dataset.task)]+" кабелёчков")}));
-function renderLoot(){const el=$("#myLoot");if(!loot.length){el.className="empty-state";el.innerHTML="🎒<b>Корзинка пока пуста</b><small>Попробуй удачу в Вилкошке.</small>";return}el.className="loot-list";el.innerHTML=loot.map(x=>"<div><span>"+x.icon+"</span><span>"+x.name+"</span><small>"+x.date+"</small></div>").join("")}
-save();showPage("home");
+function save(){localStorage.setItem("kabBalance",balance);localStorage.setItem("kabLoot",JSON.stringify(loot));if(freeUsed)localStorage.setItem("kabFreeDate",today);$("#balance").textContent=balance;$("#basketBalance").textContent=balance}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
+function showPage(name){if(!pages.includes(name))name="home";pages.forEach(p=>$("#page-"+p).classList.toggle("active",p===name));document.querySelectorAll(".bottom-nav button").forEach((b,i)=>b.classList.toggle("active",["home","basket","catalog","rewards"][i]===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="rewards")renderLoot();if(name==="basket")updateAttempts()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-page]");if(t){e.preventDefault();showPage(t.dataset.page)}});
+$("#menuBtn").addEventListener("click",()=>toast("Городское меню Кабелевска"));
+$("#refreshBtn").addEventListener("click",()=>{save();toast("Кабелевск обновлён")});
+["#basketRefresh","#catalogRefresh","#rewardsRefresh"].forEach(s=>$(s)?.addEventListener("click",()=>{if(s==="#rewardsRefresh")renderLoot();toast("Данные обновлены")}));
+$("#balanceBtn").addEventListener("click",()=>toast("Кабелёчки — валюта Кабелевска"));
+$("#basketBalanceBtn").addEventListener("click",()=>toast("Баланс: "+balance+" кабелёчков"));
+function updateAttempts(){const headline=$("#attemptHeadline"),desc=$("#attemptDescription"),hint=$("#attemptHint"),btn=$("#tryBtn");if(freeUsed){headline.innerHTML="Попытки на сегодня<br>закончились";desc.textContent="Возвращайся завтра или используй кабелёчки для новых попыток.";hint.textContent="Бесплатную попытку можно получить один раз в день. Следующая стоит 5 кабелёчков.";btn.innerHTML="Открыть Вилкошко за 5 🔌 <span>→</span>"}else{headline.innerHTML="Попробуй найти<br>что-нибудь ценное";desc.textContent="Первая попытка каждый день бесплатная. Следующие — за кабелёчки.";hint.textContent="Бесплатная попытка — 1 раз в день, следующие — за 5 кабелёчков";btn.innerHTML="Открыть Вилкошко <span>→</span>"}}
+$("#tryBtn").addEventListener("click",()=>{const cost=freeUsed?5:0;if(balance<cost){toast("Не хватает кабелёчков");return}if(cost)balance-=cost;else freeUsed=true;const item=outcomes[Math.floor(Math.random()*outcomes.length)];if(item.name.includes("кабелёчков"))balance+=Number(item.name.match(/\d+/)[0]);else if(item.name!=="Пустая банка")loot.unshift({...item,date:new Date().toLocaleDateString("ru-RU"),expires:Date.now()+48*60*60*1000});save();const box=$("#resultBox");box.hidden=false;box.innerHTML="<span style='font-size:42px'>"+item.icon+"</span><strong>"+item.name+"</strong><span>"+item.detail+"</span>";updateAttempts();toast("Вилкошко открыто!")});
+document.querySelectorAll(".task-action").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.done){toast("Это задание уже выполнено");return}const n=[3,5,7][Number(btn.dataset.task)];balance+=n;btn.dataset.done="yes";btn.textContent="Готово ✓";btn.disabled=true;save();toast("Получено "+n+" кабелёчков")}));
+function renderLoot(){const el=$("#myLoot");if(!loot.length){el.className="empty-state";el.innerHTML="🎒<b>Пока нет находок</b><small>Открой Вилкошко, чтобы получить первую награду.</small>";return}el.className="personal-prizes";el.innerHTML=loot.map(x=>{const left=x.expires?Math.max(0,x.expires-Date.now()):0;const hrs=Math.floor(left/3600000),mins=Math.floor(left%3600000/60000);const expiry=x.expires?(left?"⌛ Осталось "+hrs+" ч "+mins+" мин":"Срок действия истёк"):"Бессрочная находка";return "<article class='personal-prize'><div class='personal-art'>"+x.icon+"</div><div class='personal-copy'><b>"+x.name+"</b><small>Получен "+x.date+"</small><span class='expiry'>"+expiry+"</span></div></article>"}).join("")}
+function tick(){const d=new Date();const end=new Date(d);end.setHours(23,59,59,999);const sec=Math.max(0,Math.floor((end-d)/1000));const h=String(Math.floor(sec/3600)).padStart(2,"0"),m=String(Math.floor(sec%3600/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");$("#homeCountdown").textContent=h+":"+m+":"+s}
+save();updateAttempts();showPage("home");tick();setInterval(tick,1000);
