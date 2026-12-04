@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263b32">
+  <meta name="description" content="Кабелевск — город находок Анатолия Шнура.">
+  <title>Кабелевск</title>
+  <style>
+:root{--forest:#263b32;--forest2:#344d40;--amber:#e7b83f;--orange:#e87545;--pistachio:#d8e0c8;--cream:#f4ebdd;--ink:#24352d;--muted:#758278;--line:#e6e3d8;--white:#fffdf7}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#e8e8dc;color:var(--ink);font-family:Manrope,system-ui,sans-serif}.app-shell{max-width:520px;min-height:100svh;margin:0 auto;background:var(--cream);padding-bottom:82px;box-shadow:0 0 50px #1c30221c}.topbar{height:60px;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5}.icon-btn,.city-title,.back-btn,.refresh-btn{border:0;background:none;color:inherit;font:inherit}.icon-btn{font-size:23px;width:40px}.city-title{font-size:18px;font-weight:800}.refresh-btn{font-size:27px;color:var(--forest)}main{padding:16px}.page{display:none}.page.active{display:block;animation:appear .2s ease}@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}button{cursor:pointer;font-family:inherit}.wallet-row{display:flex;justify-content:center;gap:10px;margin:0 0 16px}.wallet-row.compact{margin-top:-10px}.wallet-pill{border:0;border-radius:20px;background:#17291f;color:var(--cream);padding:8px 14px;font-size:15px;font-weight:900}.wallet-pill span:first-child{color:var(--amber)}.home-banner{background:var(--forest);color:var(--cream);border-radius:24px;min-height:250px;padding:22px;display:flex;position:relative;overflow:hidden}.banner-copy{width:63%;position:relative;z-index:2}.eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:900;color:var(--orange)}h1,h2,p{margin-top:0}.home-banner h1{font-size:28px;line-height:1.08;margin:12px 0}.home-banner p{font-size:11px;line-height:1.6;color:#d0d8c9}.banner-art{position:absolute;right:0;bottom:0;width:46%;height:220px}.basket-art{position:absolute;font-size:125px;right:-5px;bottom:0}.plug-art{position:absolute;font-size:52px;top:30px;right:50px;transform:rotate(22deg)}.banner-sticker{position:absolute;left:0;bottom:35px;background:var(--amber);color:#553b12;padding:8px 11px;border-radius:9px;font-size:9px;transform:rotate(-8deg)}.jackpot-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.jackpot-card{background:var(--white);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:4px}.jackpot-card small{font-size:8px;color:var(--muted);font-weight:900}.jackpot-card b{font-size:12px}.jackpot-card span{font-size:9px;color:var(--muted)}.timer-card b{font-variant-numeric:tabular-nums}.primary-btn{border:0;border-radius:15px;background:var(--amber);color:#4b3210;padding:16px 18px;font-size:14px;font-weight:900;box-shadow:0 4px 0 #b88d2b;display:flex;align-items:center;justify-content:center;gap:15px}.primary-btn span{font-size:20px}.home-play{width:100%;margin:7px 0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 2px 12px}.section-head h2{font-size:20px;margin:4px 0 0}.text-btn{border:0;background:none;color:var(--forest);font-size:11px;font-weight:900}.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-card{border:0;text-align:left;position:relative;min-height:122px;border-radius:17px;padding:13px;color:var(--forest);background:#e7c56d;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}.game-card:nth-child(2){background:#d7dfc9}.game-card:nth-child(3){background:#e9a17c}.game-card:nth-child(4){background:#c9d4bf}.game-icon{font-size:34px;position:absolute;top:8px;left:13px}.game-card b{font-size:14px}.game-card small{font-size:9px;opacity:.75}.card-arrow{position:absolute;right:12px;top:8px;font-size:23px}.offer-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px}.offer-mini{background:var(--white);border-radius:15px;padding:12px;display:grid;grid-template-columns:45px 1fr;align-items:center;gap:3px}.offer-mini>span{grid-row:span 2;font-size:34px}.offer-mini b{font-size:10px}.offer-mini small{font-size:8px;color:var(--muted)}.subnav{display:flex;align-items:center;justify-content:space-between;margin:-4px -3px 20px;color:var(--forest)}.subnav>b{font-size:16px}.back-btn{font-size:32px;padding:0 8px}.screen-heading{font-size:29px;line-height:1.05;font-weight:900;letter-spacing:-.7px;margin:12px 0 20px;color:var(--forest)}.basket-promo{background:var(--forest);color:var(--cream);border-radius:22px;min-height:260px;padding:20px;display:flex;position:relative;overflow:hidden;align-items:flex-start}.promo-copy{width:62%;position:relative;z-index:2}.promo-copy h2{font-size:23px;line-height:1.08;margin:12px 0}.promo-copy p{font-size:10px;line-height:1.5;color:#d0d8c9}.promo-jar{position:absolute;right:12px;bottom:15px;width:38%;height:190px;border-radius:48% 48% 22% 22%;background:#d8e0c8;display:grid;place-items:center;font-size:92px;box-shadow:inset 0 0 0 7px #ffffff38}.promo-jar b{position:absolute;font-size:35px;bottom:28px;right:12px}.full-btn{width:100%;margin-top:16px}.hint{text-align:center;color:var(--muted);font-size:10px;line-height:1.5;margin:12px 10px 20px}.result-box{background:#fff8df;border:1px solid #e8cf81;border-radius:16px;padding:16px;text-align:center;margin:15px 0}.result-box strong{display:block;font-size:22px;margin:5px}.prize-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prize-card{border-radius:19px;background:#e6e1d7;padding:10px;min-width:0;display:flex;flex-direction:column;overflow:hidden}.prize-image{height:165px;border-radius:14px;background:#d8e0c8;display:grid;place-items:center;font-size:76px;position:relative}.prize-card b{font-size:12px;line-height:1.35;text-align:center;padding:10px 2px 4px}.sticker{position:absolute;right:3px;bottom:8px;background:#f4d94c;color:#8b2f12;border:2px solid #fff0a0;border-radius:12px;padding:5px 8px;font-size:13px;font-weight:900;transform:rotate(-7deg)}.small-prizes .prize-image{height:105px;font-size:53px}.small-prizes .prize-card b{font-size:10px}.your-prizes-link{width:100%;border:0;border-radius:20px;background:#e6dfd5;padding:13px 16px;display:flex;align-items:center;gap:14px;color:var(--forest);text-align:left;margin:-5px 0 17px}.your-prizes-link span:first-child{font-size:38px}.your-prizes-link b{font-size:14px}.chevron{margin-left:auto;font-size:27px;color:#89968a}.personal-prizes{display:grid;gap:10px}.personal-prize{background:#e6dfd5;border-radius:21px;padding:12px;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;min-height:125px}.personal-art{height:100px;border-radius:14px;background:#d8e0c8;display:grid;place-items:center;font-size:48px;position:relative}.personal-copy b{font-size:13px;line-height:1.3;display:block}.personal-copy small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.expiry{display:inline-block;background:#d6d0e7;color:#42375d;padding:5px 8px;border-radius:9px;font-size:10px;font-weight:800;margin-top:8px}.task-list{display:grid;gap:10px}.task-card{display:flex;align-items:center;gap:12px;background:var(--white);padding:14px;border-radius:17px}.task-card>span{font-size:30px}.task-card div{flex:1}.task-card b,.task-card small,.task-card em{display:block}.task-card b{font-size:12px}.task-card small{font-size:9px;color:var(--muted);margin:3px 0}.task-card em{font-size:10px;color:#a47719;font-style:normal;font-weight:900}.task-action{border:0;border-radius:10px;background:var(--pistachio);color:var(--forest);font-size:10px;font-weight:800;padding:9px 11px}.draw-card{background:var(--forest);color:var(--cream);border-radius:20px;padding:18px;display:flex;gap:15px;align-items:center}.draw-art{font-size:65px}.draw-card small{font-size:8px;color:var(--amber);font-weight:900}.draw-card h2{font-size:17px;margin:7px 0}.draw-card p{font-size:10px;color:#cbd5c9}.draw-card b{font-size:10px;color:var(--amber)}.empty-state{margin-top:20px;background:var(--white);border:1px dashed #c7cabb;border-radius:18px;padding:35px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:38px}.empty-state b{font-size:14px}.empty-state small{font-size:10px;color:var(--muted)}.bottom-nav{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:70px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fffdf7;border-top:1px solid var(--line);display:flex;justify-content:space-around}.bottom-nav button{border:0;background:none;color:#849087;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px}.bottom-nav button.active{color:var(--forest)}.bottom-nav small{font-size:8px;font-weight:800}.toast{position:fixed;z-index:10;bottom:82px;left:50%;transform:translate(-50%,20px);background:var(--forest);color:var(--cream);padding:12px 18px;border-radius:13px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}@media(min-width:521px){.app-shell{margin:18px auto;border-radius:26px;overflow:hidden;min-height:calc(100svh - 36px)}.topbar{border-radius:26px 26px 0 0}.bottom-nav{bottom:18px;border-radius:0 0 26px 26px}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Меню">☰</button>
+    <button class="city-title" data-page="home">Кабелевск</button>
+    <button class="icon-btn" id="refreshBtn" aria-label="Обновить">⟳</button>
+  </header>
+  <main id="app">
+    <section class="page active" id="page-home">
+      <div class="wallet-row">
+        <button class="wallet-pill" id="balanceBtn"><span id="balance">325</span> <span>🔌</span></button>
+        <button class="wallet-pill" data-page="rewards">🎁 Находки</button>
+      </div>
+      <section class="home-banner">
+        <div class="banner-copy"><span class="eyebrow">СЕЗОН В КАБЕЛЕВСКЕ</span><h1>Большая охота<br>за находками</h1><p>Анатолий уже всё осмотрел. Теперь твоя очередь.</p></div>
+        <div class="banner-art"><span class="basket-art">🧺</span><span class="plug-art">🔌</span><span class="banner-sticker">СЕЗОН<br><b>ОТКРЫТ</b></span></div>
+      </section>
+      <div class="jackpot-row">
+        <article class="jackpot-card"><small>ДЖЕКПОТ СЕЗОНА</small><b>🏆 Золотая вилка</b><span>Главная находка Кабелевска</span></article>
+        <article class="jackpot-card timer-card"><small>ДО ИТОГОВ</small><b id="homeCountdown">23:59:59</b><span>Успей принять участие</span></article>
+      </div>
+      <button class="primary-btn home-play" data-page="basket">Открыть Вилкошко <span>→</span></button>
+      <div class="section-head"><div><span class="eyebrow">ИГРОВЫЕ РАЗДЕЛЫ</span><h2>Кабелевск</h2></div></div>
+      <div class="game-grid">
+        <button class="game-card" data-page="basket"><span class="game-icon">🧺</span><b>Вилкошко</b><small>Открывай находки</small><span class="card-arrow">›</span></button>
+        <button class="game-card" data-page="tasks"><span class="game-icon">📋</span><b>Задания</b><small>Зарабатывай кабели</small><span class="card-arrow">›</span></button>
+        <button class="game-card" data-page="draws"><span class="game-icon">🎟️</span><b>Розыгрыши</b><small>Участвуй в событиях</small><span class="card-arrow">›</span></button>
+        <button class="game-card" data-page="results"><span class="game-icon">🏆</span><b>Итоги</b><small>Смотри результаты</small><span class="card-arrow">›</span></button>
+      </div>
+      <div class="section-head"><div><span class="eyebrow">ГОРОДСКАЯ ВИТРИНА</span><h2>Предложения дня</h2></div><button class="text-btn" data-page="catalog">Все →</button></div>
+      <div class="offer-strip">
+        <article class="offer-mini"><span>☕</span><b>Чай за 1 кабель</b><small>Предложение дня</small></article>
+        <article class="offer-mini"><span>🧰</span><b>Набор мастера</b><small>Особая находка</small></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-basket">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><button class="refresh-btn" id="basketRefresh">⟳</button></div>
+      <div class="wallet-row compact"><button class="wallet-pill" id="basketBalanceBtn"><span id="basketBalance">325</span> 🔌</button><button class="wallet-pill" data-page="rewards">🎁 Находки</button></div>
+      <h1 class="screen-heading">ВИЛКОШКО</h1>
+      <div class="basket-promo">
+        <div class="promo-copy"><span class="eyebrow">ТВОЯ УДАЧА СЕГОДНЯ</span><h2 id="attemptHeadline">Попробуй найти<br>что-нибудь ценное</h2><p id="attemptDescription">Первая попытка каждый день бесплатная. Следующие — за кабелёчки.</p></div>
+        <div class="promo-jar"><span>🫙</span><b>🔌</b></div>
+      </div>
+      <button class="primary-btn full-btn" id="tryBtn">Открыть Вилкошко <span>→</span></button>
+      <p class="hint" id="attemptHint">Бесплатная попытка — 1 раз в день, следующие — за 5 кабелёчков</p>
+      <div id="resultBox" class="result-box" hidden></div>
+      <div class="section-head"><div><span class="eyebrow">ВОЗМОЖНЫЕ НАХОДКИ</span><h2>Что можно найти</h2></div><button class="text-btn" data-page="catalog">Все призы →</button></div>
+      <div class="prize-grid small-prizes">
+        <article class="prize-card"><div class="prize-image">🫙</div><b>Пустая банка</b></article>
+        <article class="prize-card"><div class="prize-image">🔌</div><b>Кабелёчки</b></article>
+        <article class="prize-card"><div class="prize-image">🔩</div><b>Ржавый гвоздь</b></article>
+        <article class="prize-card"><div class="prize-image">✨</div><b>Золотая вилка</b></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-catalog">
+      <div class="subnav"><button class="back-btn" data-page="basket">‹</button><b>Кабелевск</b><button class="refresh-btn" id="catalogRefresh">⟳</button></div>
+      <h1 class="screen-heading">ПРИЗЫ ИЗ ВИЛКОШКА</h1>
+      <button class="your-prizes-link" data-page="rewards"><span>🎁</span><b>Ваши находки</b><span class="chevron">›</span></button>
+      <div class="prize-grid" id="catalogGrid">
+        <article class="prize-card"><div class="prize-image">📱<span class="sticker">-90%</span></div><b>Скидка на телефон</b></article>
+        <article class="prize-card"><div class="prize-image">🧺</div><b>Годовая подписка на чудеса</b></article>
+        <article class="prize-card"><div class="prize-image">🚗<span class="sticker">ВОЛГА</span></div><b>Автомобиль Кабелевска</b></article>
+        <article class="prize-card"><div class="prize-image">🍵<span class="sticker">1 🔌</span></div><b>Чай за 1 кабель</b></article>
+        <article class="prize-card"><div class="prize-image">🧼<span class="sticker">1 🔌</span></div><b>Бытовая химия за 1 кабель</b></article>
+        <article class="prize-card"><div class="prize-image">🍚<span class="sticker">1 🔌</span></div><b>Крупы за 1 кабель</b></article>
+        <article class="prize-card"><div class="prize-image">🧰</div><b>Набор инструментов</b></article>
+        <article class="prize-card"><div class="prize-image">🔋</div><b>Запас энергии</b></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-rewards">
+      <div class="subnav"><button class="back-btn" data-page="catalog">‹</button><b>Кабелевск</b><button class="refresh-btn" id="rewardsRefresh">⟳</button></div>
+      <h1 class="screen-heading">ВАШИ НАХОДКИ</h1>
+      <div id="myLoot" class="personal-prizes"></div>
+    </section>
+
+    <section class="page" id="page-tasks">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><span></span></div>
+      <h1 class="screen-heading">ЗАДАНИЯ</h1>
+      <div class="task-list">
+        <article class="task-card"><span>👀</span><div><b>Осмотреть окрестности</b><small>Загляни в городскую витрину</small><em>+3 🔌</em></div><button class="task-action" data-task="0">Взять</button></article>
+        <article class="task-card"><span>📜</span><div><b>Прочитать объявление</b><small>Узнай городские новости</small><em>+5 🔌</em></div><button class="task-action" data-task="1">Взять</button></article>
+        <article class="task-card"><span>🔌</span><div><b>Поздороваться с Анатолием</b><small>Он уже проводит наблюдения</small><em>+7 🔌</em></div><button class="task-action" data-task="2">Взять</button></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-draws">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><span></span></div>
+      <h1 class="screen-heading">РОЗЫГРЫШИ</h1>
+      <article class="draw-card"><div class="draw-art">🏆</div><div><small>СЕЗОННЫЙ РОЗЫГРЫШ</small><h2>Золотая вилка Кабелевска</h2><p>Главная легендарная находка сезона</p><b>Участие скоро откроется</b></div></article>
+      <div class="empty-state">🎟️<b>Новые розыгрыши готовятся</b><small>Следи за объявлениями города</small></div>
+    </section>
+
+    <section class="page" id="page-results">
+      <div class="subnav"><button class="back-btn" data-page="home">‹</button><b>Кабелевск</b><span></span></div>
+      <h1 class="screen-heading">ИТОГИ</h1>
+      <div class="empty-state">🏆<b>Пока нет завершённых розыгрышей</b><small>Здесь появятся победители и результаты</small></div>
+    </section>
+  </main>
+  <nav class="bottom-nav"><button data-page="home" class="active">⌂<small>Город</small></button><button data-page="basket">🧺<small>Вилкошко</small></button><button data-page="catalog">🎁<small>Призы</small></button><button data-page="rewards">🎒<small>Находки</small></button></nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const pages=["home","basket","catalog","rewards","tasks","draws","results"];
+let balance=Number(localStorage.getItem("kabBalance")||325);
+let loot=JSON.parse(localStorage.getItem("kabLoot")||"[]");
+const today=new Date().toLocaleDateString("en-CA");
+let freeUsed=localStorage.getItem("kabFreeDate")===today;
+const outcomes=[{icon:"🫙",name:"Пустая банка",detail:"Сегодня Вилкошко решило пошутить."},{icon:"🔌",name:"7 кабелёчков",detail:"Баланс пополнен!"},{icon:"🔩",name:"Ржавый гвоздь",detail:"Городская реликвия. Береги его."},{icon:"🔌",name:"3 кабелёчка",detail:"Небольшая, но приятная находка."},{icon:"✨",name:"Золотая вилка",detail:"Редкая находка! Анатолий одобрительно молчит."}];
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem("kabBalance",balance);localStorage.setItem("kabLoot",JSON.stringify(loot));if(freeUsed)localStorage.setItem("kabFreeDate",today);$("#balance").textContent=balance;$("#basketBalance").textContent=balance}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
+function showPage(name){if(!pages.includes(name))name="home";pages.forEach(p=>$("#page-"+p).classList.toggle("active",p===name));document.querySelectorAll(".bottom-nav button").forEach((b,i)=>b.classList.toggle("active",["home","basket","catalog","rewards"][i]===name));window.scrollTo({top:0,behavior:"smooth"});if(name==="rewards")renderLoot();if(name==="basket")updateAttempts()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-page]");if(t){e.preventDefault();showPage(t.dataset.page)}});
+$("#menuBtn").addEventListener("click",()=>toast("Городское меню Кабелевска"));
+$("#refreshBtn").addEventListener("click",()=>{save();toast("Кабелевск обновлён")});
+["#basketRefresh","#catalogRefresh","#rewardsRefresh"].forEach(s=>$(s)?.addEventListener("click",()=>{if(s==="#rewardsRefresh")renderLoot();toast("Данные обновлены")}));
+$("#balanceBtn").addEventListener("click",()=>toast("Кабелёчки — валюта Кабелевска"));
+$("#basketBalanceBtn").addEventListener("click",()=>toast("Баланс: "+balance+" кабелёчков"));
+function updateAttempts(){const headline=$("#attemptHeadline"),desc=$("#attemptDescription"),hint=$("#attemptHint"),btn=$("#tryBtn");if(freeUsed){headline.innerHTML="Попытки на сегодня<br>закончились";desc.textContent="Возвращайся завтра или используй кабелёчки для новых попыток.";hint.textContent="Бесплатную попытку можно получить один раз в день. Следующая стоит 5 кабелёчков.";btn.innerHTML="Открыть Вилкошко за 5 🔌 <span>→</span>"}else{headline.innerHTML="Попробуй найти<br>что-нибудь ценное";desc.textContent="Первая попытка каждый день бесплатная. Следующие — за кабелёчки.";hint.textContent="Бесплатная попытка — 1 раз в день, следующие — за 5 кабелёчков";btn.innerHTML="Открыть Вилкошко <span>→</span>"}}
+$("#tryBtn").addEventListener("click",()=>{const cost=freeUsed?5:0;if(balance<cost){toast("Не хватает кабелёчков");return}if(cost)balance-=cost;else freeUsed=true;const item=outcomes[Math.floor(Math.random()*outcomes.length)];if(item.name.includes("кабелёчков"))balance+=Number(item.name.match(/\d+/)[0]);else if(item.name!=="Пустая банка")loot.unshift({...item,date:new Date().toLocaleDateString("ru-RU"),expires:Date.now()+48*60*60*1000});save();const box=$("#resultBox");box.hidden=false;box.innerHTML="<span style='font-size:42px'>"+item.icon+"</span><strong>"+item.name+"</strong><span>"+item.detail+"</span>";updateAttempts();toast("Вилкошко открыто!")});
+document.querySelectorAll(".task-action").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.done){toast("Это задание уже выполнено");return}const n=[3,5,7][Number(btn.dataset.task)];balance+=n;btn.dataset.done="yes";btn.textContent="Готово ✓";btn.disabled=true;save();toast("Получено "+n+" кабелёчков")}));
+function renderLoot(){const el=$("#myLoot");if(!loot.length){el.className="empty-state";el.innerHTML="🎒<b>Пока нет находок</b><small>Открой Вилкошко, чтобы получить первую награду.</small>";return}el.className="personal-prizes";el.innerHTML=loot.map(x=>{const left=x.expires?Math.max(0,x.expires-Date.now()):0;const hrs=Math.floor(left/3600000),mins=Math.floor(left%3600000/60000);const expiry=x.expires?(left?"⌛ Осталось "+hrs+" ч "+mins+" мин":"Срок действия истёк"):"Бессрочная находка";return "<article class='personal-prize'><div class='personal-art'>"+x.icon+"</div><div class='personal-copy'><b>"+x.name+"</b><small>Получен "+x.date+"</small><span class='expiry'>"+expiry+"</span></div></article>"}).join("")}
+function tick(){const d=new Date();const end=new Date(d);end.setHours(23,59,59,999);const sec=Math.max(0,Math.floor((end-d)/1000));const h=String(Math.floor(sec/3600)).padStart(2,"0"),m=String(Math.floor(sec%3600/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");$("#homeCountdown").textContent=h+":"+m+":"+s}
+save();updateAttempts();showPage("home");tick();setInterval(tick,1000);
+</script>
+</body></html>
