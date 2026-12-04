@@ -15,9 +15,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.rgb(38, 59, 50));
-        getWindow().setNavigationBarColor(Color.rgb(244, 235, 221));
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        int purple = Color.rgb(89, 0, 232);
+        getWindow().setStatusBarColor(purple);
+        getWindow().setNavigationBarColor(purple);
+        getWindow().getDecorView().setSystemUiVisibility(0);
 
         webView = new WebView(this);
         setContentView(webView);
@@ -32,7 +33,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
 
-        webView.setBackgroundColor(Color.rgb(232, 232, 220));
+        webView.setBackgroundColor(purple);
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
 
