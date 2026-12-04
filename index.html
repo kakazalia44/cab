@@ -3,122 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#5900e8">
+<meta name="theme-color" content="#5000e8">
 <title>Кабелевск</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#5900e8;font-family:Arial,system-ui,sans-serif}
-#game{position:relative;width:100%;height:100dvh;overflow:hidden;background:#5900e8;touch-action:pan-y}
-.screen{position:absolute;inset:0;display:none;overflow:hidden}
-.screen.active{display:block}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
-body.native .screen img{top:-5.55%;height:111.11%}
-.hit{position:absolute;z-index:3;display:block;border:0;background:transparent;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
-.home-menu{left:2%;top:5%;width:12%;height:6%}
-.home-close{right:1%;top:4%;width:12%;height:7%}
-.home-ticket{left:7%;top:53%;width:86%;height:10%}
-.home-purchases{left:7%;top:64%;width:20%;height:10%}
-.home-tasks{left:28%;top:64%;width:21%;height:10%}
-.home-draws{left:50%;top:64%;width:21%;height:10%}
-.home-games{left:72%;top:64%;width:21%;height:10%}
-.home-products{left:0;top:80%;width:100%;height:20%}
-.back{left:1%;top:3%;width:13%;height:8%}
-.refresh{right:1%;top:3%;width:13%;height:8%}
-.your-prizes{left:3%;top:16%;width:94%;height:9%}
-.catalog-grid{left:2%;top:25%;width:96%;height:75%}
-.attempt-action{left:3%;top:84%;width:94%;height:9%}
-.currency-fix{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;background:#27009a;border-radius:7px;font-size:clamp(10px,3vw,16px);pointer-events:none;text-shadow:0 1px 2px #19005c}
-.home-currency{left:38%;top:5.7%;width:24%;height:4.2%}
-.attempt-currency{left:31%;top:10.4%;width:38%;height:3.3%}
-.attempt-cost{position:absolute;z-index:2;left:38.5%;top:58.7%;width:23%;height:6%;border-radius:10px;background:#ffdc26;color:#9e2500;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:clamp(15px,4vw,22px);pointer-events:none}
-.home-caption{position:absolute;z-index:2;left:16%;top:76.4%;width:68%;text-align:center;color:#fff;font-size:clamp(10px,3vw,15px);font-weight:700;pointer-events:none;text-shadow:0 1px 2px #310079}
-.notice{position:absolute;z-index:5;left:50%;bottom:8%;transform:translate(-50%,20px);padding:11px 16px;border-radius:12px;background:#210075;color:#fff;font-size:13px;font-weight:700;opacity:0;transition:.18s;max-width:90%;text-align:center;pointer-events:none}
-.notice.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:600px){#game{max-width:430px;margin:auto;height:100dvh}.screen img{object-fit:fill}}
+:root{--purple:#5100e8;--purple2:#650cf1;--deep:#160078;--deep2:#21008d;--cream:#fff1b1;--yellow:#ffca28;--orange:#9a2900;--white:#fff;--muted:#d9c8ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--purple);font-family:Arial,Roboto,system-ui,sans-serif;color:white}button{font:inherit;cursor:pointer;border:0;color:inherit}#app{height:100dvh;max-width:520px;margin:auto;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 53%,#8a43ff 0,#6615f3 37%,#5100e8 75%);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#app:before{content:"";position:absolute;inset:12% -25% 7%;pointer-events:none;opacity:.22;background:radial-gradient(ellipse at 20% 30%,#b995ff 0 17%,transparent 17.5%),radial-gradient(ellipse at 83% 42%,#b995ff 0 18%,transparent 18.5%),radial-gradient(ellipse at 45% 88%,#b995ff 0 22%,transparent 22.5%)}
+.page{position:absolute;inset:0;display:none;overflow-y:auto;overscroll-behavior:contain;padding:8px 15px 28px;scrollbar-width:none;z-index:1}.page::-webkit-scrollbar{display:none}.page.active{display:block}
+.topline{height:64px;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;position:relative;z-index:2}.iconbtn{width:48px;height:48px;border-radius:17px;background:#26008e;box-shadow:inset 0 3px 7px #8b53ff66,0 4px 0 #28008a;color:#fff0bd;font-size:30px;font-weight:900;display:grid;place-items:center}.iconbtn.flat{background:transparent;box-shadow:none;font-size:34px}.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.wallet{margin:2px auto 15px;width:max-content;background:#190064;border-radius:12px;padding:7px 13px;font-size:23px;font-weight:900;letter-spacing:.5px;color:#fff2b6;box-shadow:0 3px 0 #3b00a7}.wallet .plug{font-size:24px;margin-left:4px}
+.home{padding:8px 15px 40px}.home-head{height:76px;display:grid;grid-template-columns:58px 1fr 58px;align-items:center}.home-wallet{justify-self:center;background:#190064;border-radius:12px;padding:7px 12px;color:#fff1b1;font-size:26px;font-weight:900}.home-wallet .plug{font-size:30px}.hero-logo{margin:37px -8px 28px;text-align:center;font-size:clamp(48px,12vw,76px);font-weight:1000;line-height:.95;letter-spacing:-3px;color:#ffca18;-webkit-text-stroke:2px #ffdf51;text-shadow:0 5px 0 #ff8a00,0 9px 0 #300080,3px 13px 5px #210064;transform:rotate(-1deg)}
+.hero{min-height:445px;position:relative;margin:0 -1px 5px;padding:0 18px}.hero-stats{position:relative;z-index:2;width:47%;padding-top:5px}.hero-stats .label{font-size:19px;color:#e3caff;font-weight:800;margin-bottom:7px}.hero-stats .value{font-size:34px;line-height:1.05;font-weight:1000;color:#fff1ad;-webkit-text-stroke:1px #25005d;text-shadow:2px 3px 0 #1d0068;margin-bottom:32px}.hero-stats .how{display:inline-block;background:#a66bff66;border-radius:12px;padding:9px 13px;font-size:17px;font-weight:800}.winter-art{position:absolute;right:0;top:3px;width:62%;height:300px;display:flex;align-items:end;justify-content:center}.snowbank{position:absolute;bottom:0;left:1%;width:98%;height:76px;background:linear-gradient(#fff,#e4e6ff);border-radius:55% 48% 20% 20%;box-shadow:0 8px 0 #b8a1ff}.snowman{position:absolute;left:8%;bottom:52px;font-size:100px;filter:drop-shadow(0 6px 3px #3c168e66)}.rabbit{position:absolute;right:4%;bottom:42px;font-size:116px;filter:drop-shadow(0 6px 3px #3c168e66)}.hat{position:absolute;right:7%;bottom:150px;font-size:56px;transform:rotate(12deg)}.gift{position:absolute;bottom:14px;font-size:28px}.gift.g1{left:16%}.gift.g2{right:18%}.days{display:flex;align-items:center;gap:12px;margin:6px 0 24px;font-size:18px;font-weight:800;color:#e4d4ff}.days b{background:#a66bff66;padding:8px 12px;border-radius:12px;font-size:28px;color:#fff}
+.buy{width:100%;min-height:84px;border-radius:42px;background:linear-gradient(#ffe37b 0%,#ffc324 48%,#ffb11a 100%);box-shadow:inset 0 4px 3px #fff9b8,0 6px 0 #b65b0c,0 10px 15px #28006b66;color:#7e2500;font-size:clamp(19px,5vw,25px);font-weight:1000;padding:14px 18px;margin:0 0 28px}.buy .cost{display:inline-block;background:#190064;color:#fff1b4;border-radius:13px;padding:6px 10px;margin-left:5px;font-size:26px;white-space:nowrap}.home-menu-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 30px}.menu-card{height:122px;border-radius:27px;background:linear-gradient(145deg,#26008c,#17005f);box-shadow:inset 0 3px 7px #8250ff66,0 5px 0 #250080;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;font-size:34px}.menu-card span{font-size:15px;font-weight:800}.menu-card .red-dot{position:absolute;width:18px;height:18px;background:#f20c4d;border:2px solid #5b00df;border-radius:50%;margin:0 0 0 67px;transform:translateY(-42px)}.section-title{font-size:30px;line-height:1.05;font-weight:1000;color:#fff0b0;-webkit-text-stroke:1px #1c005e;text-shadow:1px 3px 0 #21006b;margin:14px 0 20px;text-transform:uppercase}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{min-height:245px;border-radius:26px;background:linear-gradient(145deg,#21008a,#180067);padding:10px 10px 15px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;box-shadow:inset 0 1px 4px #7b4cff33}.product-art{height:175px;width:100%;display:flex;align-items:center;justify-content:center;position:relative}.product-art .emoji{font-size:clamp(70px,19vw,108px);filter:drop-shadow(0 8px 5px #08002f77)}.sticker{position:absolute;right:2px;bottom:8px;background:#ffed49;color:#9b2600;border:2px dashed #ffb82b;border-radius:12px;padding:6px 9px;font-size:17px;font-weight:1000;transform:rotate(-7deg);box-shadow:0 3px 0 #9e3900}.product b{font-size:17px;line-height:1.25;text-align:center}.product .product-tag{position:absolute;top:8px;left:8px;background:#ffed49;color:#9b2600;border-radius:8px;padding:4px 6px;font-size:12px;font-weight:1000}
+.subhead{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:62px;text-align:center;margin-bottom:16px}.subhead .iconbtn{width:42px;height:42px}.subhead strong{font-size:21px}.sub-wallets{display:flex;justify-content:center;align-items:center;gap:10px;margin:4px 0 22px}.sub-wallets .wallet{margin:0;font-size:21px}.gift-pill{background:#190064;border-radius:13px;padding:8px 13px;font-size:20px;font-weight:800}.big-message{text-align:center;font-size:clamp(31px,8vw,42px);line-height:1.08;font-weight:1000;color:#fff2b6;-webkit-text-stroke:1.3px #1b005d;text-shadow:2px 3px 0 #18005c;margin:18px -5px 22px}.jar-scene{height:300px;position:relative;display:flex;justify-content:center;align-items:flex-start}.jar{width:158px;height:212px;border:6px solid #d5c9ff88;border-top-width:5px;border-radius:28px 28px 19px 19px;background:linear-gradient(90deg,#ffffff22,#ffffff66 45%,#ffffff15);box-shadow:inset 0 0 15px #fff8,0 0 14px #25006c55;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:23px 10px 12px;gap:0 2px;font-size:56px}.jar:before{content:"";position:absolute;top:0;width:160px;height:14px;border:5px solid #d5c9ff88;border-radius:10px;background:#fff2}.price-tag{position:absolute;top:198px;left:50%;transform:translateX(-50%) rotate(-7deg);background:#ffeb36;color:#9c2c00;border-radius:18px;padding:12px 40px;font-size:34px;font-weight:1000;box-shadow:0 5px 0 #ba6500}.basket-scene{height:250px;position:relative;margin-top:-3px;display:flex;align-items:end;justify-content:center}.basket-body{width:100%;height:155px;border-radius:35px 35px 18px 18px;background:repeating-linear-gradient(35deg,#e6a75f 0 13px,#f1c17d 13px 26px,#d88e4e 26px 34px);border:8px solid #e8bb7e;box-shadow:inset 0 8px 10px #fff6;display:flex;align-items:center;justify-content:space-around;font-size:80px}.basket-body:before{content:"";position:absolute;bottom:139px;left:4%;width:92%;height:20px;border-radius:20px;background:#efc58d;box-shadow:0 4px 4px #6b2700}.go-fortune{margin-top:-2px}.hint{text-align:center;font-size:17px;line-height:1.35;font-weight:700;color:#f0e5ff;margin:25px 6px 24px}
+.prize-link{width:100%;height:104px;border-radius:27px;background:#6818ed;display:flex;align-items:center;text-align:left;padding:12px 16px;gap:15px;margin:-3px 0 18px;font-size:42px}.prize-link b{font-size:23px;flex:1}.prize-link .arrow{font-size:32px;color:#c5a5ff}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-card{min-height:245px;border-radius:28px;background:linear-gradient(145deg,#21008a,#180067);padding:12px 10px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.catalog-art{height:170px;width:100%;position:relative;display:grid;place-items:center}.catalog-art .emoji{font-size:clamp(75px,20vw,112px);filter:drop-shadow(0 8px 4px #08002f88)}.catalog-art .small-emoji{position:absolute;font-size:42px;right:9px;bottom:22px}.catalog-card b{text-align:center;font-size:18px;line-height:1.25}.catalog-card .sticker{font-size:18px;bottom:0}
+.reward-list{display:grid;gap:12px}.reward{min-height:145px;border-radius:34px;background:#1e087e;display:grid;grid-template-columns:190px 1fr;gap:8px;align-items:center;padding:12px 15px}.reward-art{height:116px;position:relative;display:grid;place-items:center;font-size:65px}.reward-art .sticker{font-size:19px;left:35px;right:auto;bottom:-4px}.reward-copy b{font-size:21px;line-height:1.25;display:block}.reward-copy small{display:block;font-size:18px;color:#bfa8ef;margin-top:8px}.timer{display:inline-block;margin-top:9px;background:#40259a;border-radius:11px;padding:6px 11px;font-size:17px;font-weight:800}
+.toast{position:fixed;z-index:10;bottom:25px;left:50%;transform:translate(-50%,20px);background:#17005f;color:white;border-radius:15px;padding:12px 18px;font-size:14px;font-weight:800;opacity:0;transition:.2s;max-width:90%;text-align:center;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-height:740px){.hero-logo{margin-top:18px;font-size:54px}.hero{min-height:360px}.winter-art{height:260px}.home-menu-row{margin-bottom:20px}.menu-card{height:100px}.product{min-height:220px}.product-art{height:150px}.reward{grid-template-columns:145px 1fr}.reward-copy b{font-size:18px}}
+@media(min-width:520px){#app{border-left:1px solid #8a4cff;border-right:1px solid #8a4cff}}
 </style>
 </head>
-<body>
-<div id="game">
-<section class="screen active" id="home">
-<img src="reference/Screenshot_2026-12-04-20-35-38-333_ru.ozon.app.android.jpg" alt="">
-<div class="currency-fix home-currency">3 251 🔌</div>
-<div class="home-caption">Кабели за покупки</div>
-<button class="hit home-menu" aria-label="Меню" data-notice="Меню пока не показано на исходных экранах"></button>
-<button class="hit home-close" aria-label="Закрыть" data-screen="home"></button>
-<button class="hit home-ticket" aria-label="Купить билет" data-screen="attempts"></button>
-<button class="hit home-purchases" aria-label="Покупки" data-screen="catalog"></button>
-<button class="hit home-tasks" aria-label="Задания" data-notice="Экран заданий не попал в присланные скриншоты"></button>
-<button class="hit home-draws" aria-label="Розыгрыши" data-notice="Экран розыгрышей пока не восстановлен"></button>
-<button class="hit home-games" aria-label="Игры" data-screen="attempts"></button>
-<button class="hit home-products" aria-label="Предложения" data-screen="catalog"></button>
-</section>
-<section class="screen" id="attempts">
-<img src="reference/Screenshot_2026-12-04-20-35-56-638_ru.ozon.app.android.jpg" alt="">
-<div class="currency-fix attempt-currency">3 251 🔌</div>
-<div class="attempt-cost">5 🔌</div>
-<button class="hit back" aria-label="Назад" data-screen="home"></button>
-<button class="hit refresh" aria-label="Обновить" data-notice="Экран обновлён"></button>
-<button class="hit attempt-action" aria-label="Перейти к Фортуне" data-notice="Экран Фортуны отсутствует среди исходных скриншотов"></button>
-</section>
-<section class="screen" id="catalog">
-<img src="reference/Screenshot_2026-12-04-20-36-10-742_ru.ozon.app.android.jpg" alt="">
-<button class="hit back" aria-label="Назад" data-screen="home"></button>
-<button class="hit refresh" aria-label="Обновить" data-notice="Каталог обновлён"></button>
-<button class="hit your-prizes" aria-label="Ваши призы" data-screen="rewards"></button>
-<button class="hit catalog-grid" aria-label="Листать каталог" data-notice="Листай каталог свайпом вверх или вниз"></button>
-</section>
-<section class="screen" id="catalog2">
-<img src="reference/Screenshot_2026-12-04-21-33-38-072_ru.ozon.app.android.jpg" alt="">
-<button class="hit back" aria-label="Назад" data-screen="home"></button>
-<button class="hit refresh" aria-label="Обновить" data-notice="Каталог обновлён"></button>
-<button class="hit your-prizes" aria-label="Ваши призы" data-screen="rewards"></button>
-<button class="hit catalog-grid" aria-label="Листать каталог" data-notice="Листай каталог свайпом вниз"></button>
-</section>
-<section class="screen" id="rewards">
-<img src="reference/Screenshot_2026-12-04-21-33-44-733_ru.ozon.app.android.jpg" alt="">
-<button class="hit back" aria-label="Назад" data-screen="catalog"></button>
-<button class="hit refresh" aria-label="Обновить" data-notice="Ваши призы обновлены"></button>
-</section>
-<div class="notice" id="notice"></div>
+<body><main id="app">
+<section class="page home active" id="home">
+<div class="home-head">
+<button class="iconbtn" data-action="menu" aria-label="Меню">☰</button>
+<div class="home-wallet"><span id="balance">3 251</span> <span class="plug">🔌</span></div>
+<button class="iconbtn" data-action="close" aria-label="Закрыть">×</button>
 </div>
+<div class="hero-logo">КАБЕЛЕВСК</div>
+<div class="hero">
+<div class="hero-stats">
+<div class="label">Джекпот</div><div class="value">20 млн ₽</div>
+<div class="label">Подведём итоги</div><div class="value">7 дек</div>
+<button class="how" data-action="how">Как играть ›</button>
+</div>
+<div class="winter-art">
+<div class="hat">🪣</div><div class="snowman">☃️</div><div class="rabbit">🐰</div><div class="snowbank"></div><div class="gift g1">🎁</div><div class="gift g2">🎁</div>
+</div>
+</div>
+<div class="days"><b>3 ДНЯ</b> До конца продажи билетов</div>
+<button class="buy" id="buyTicket">КУПИТЬ БИЛЕТ ЗА <span class="cost">60 🔌</span></button>
+<div class="home-menu-row">
+<button class="menu-card" data-page="attempts">🧺<span>Лукошко</span></button>
+<button class="menu-card" data-action="tasks">🥕<span>Задания</span></button>
+<button class="menu-card" data-action="draws"><i class="red-dot"></i>🎁<span>Розыгрыши</span></button>
+<button class="menu-card" data-action="results">🚩<span>Итоги</span></button>
+</div>
+<div class="section-title" style="text-align:center">Кабели за покупки ⓘ</div>
+<div class="product-grid">
+<article class="product"><div class="product-art"><span class="emoji">🩲</span></div><b>Трусы кружевные</b></article>
+<article class="product"><div class="product-art"><span class="emoji">🎀</span></div><b>Набор кружевных трусов</b></article>
+</div>
+</section>
+<section class="page" id="attempts">
+<header class="subhead"><button class="iconbtn flat" data-page="home">‹</button><strong>Кабелевск</strong><button class="iconbtn flat" data-action="refresh">⟳</button></header>
+<div class="sub-wallets"><div class="wallet"><span id="balance2">3 251</span> <span class="plug">🔌</span></div><button class="gift-pill" data-page="rewards">🎁 Призы</button></div>
+<h1 class="big-message" id="attemptHeadline">ПОПЫТКИ НА СЕГОДНЯ<br>ЗАКОНЧИЛИСЬ</h1>
+<div class="jar-scene"><div class="jar" id="jar">🔌 🔌 🔌 🔌</div><div class="price-tag">5 🔌</div></div>
+<div class="basket-scene"><div class="basket-body">🔌 🥕 🔌 🥕 🔌</div></div>
+<button class="buy go-fortune" id="tryAgain">ПЕРЕЙТИ К ФОРТУНЕ</button>
+<p class="hint" id="attemptHint">Бесплатный приз можно получить только раз в день, последующие — за кабелёчки</p>
+</section>
+<section class="page" id="catalog">
+<header class="subhead"><button class="iconbtn flat" data-page="home">‹</button><strong>Кабелевск</strong><button class="iconbtn flat" data-action="refresh">⟳</button></header>
+<h1 class="section-title">ПРИЗЫ ИЗ ЛУКОШКА</h1>
+<button class="prize-link" data-page="rewards"><span>🎁</span><b>Ваши призы</b><span class="arrow">›</span></button>
+<div class="catalog-grid" id="catalogGrid"></div>
+</section>
+<section class="page" id="rewards">
+<header class="subhead"><button class="iconbtn flat" data-page="catalog">‹</button><strong>Кабелевск</strong><button class="iconbtn flat" data-action="refresh">⟳</button></header>
+<h1 class="section-title">ВАШИ ПРИЗЫ</h1>
+<div class="reward-list" id="rewardList"></div>
+</section>
+<div class="toast" id="toast"></div>
+</main>
 <script>
-(function(){
- const body=document.body;
- if(/; wv\)|Version\/\d+\.\d+ Chrome\//.test(navigator.userAgent))body.classList.add("native");
- const screens=["home","attempts","catalog","catalog2","rewards"];
- let current="home",catalogPosition=0,noticeTimer;
- const notice=document.getElementById("notice");
- function show(name,historyPush=true){
-  if(!screens.includes(name))return;
-  current=name;
-  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===name));
-  notice.classList.remove("show");
-  if(historyPush)history.pushState({screen:name},"","#"+name);
- }
- function say(message){
-  notice.textContent=message;notice.classList.add("show");
-  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove("show"),2200);
- }
- document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-screen],[data-notice]");
-  if(!b)return;
-  if(b.dataset.screen)show(b.dataset.screen);
-  else say(b.dataset.notice);
- });
- window.addEventListener("popstate",e=>show(e.state&&e.state.screen||"home",false));
- let startY=0,startX=0;
- const game=document.getElementById("game");
- game.addEventListener("touchstart",e=>{const t=e.touches[0];startY=t.clientY;startX=t.clientX},{passive:true});
- game.addEventListener("touchend",e=>{
-  if(current!=="catalog"&&current!=="catalog2")return;
-  const t=e.changedTouches[0],dy=t.clientY-startY,dx=t.clientX-startX;
-  if(Math.abs(dy)>35&&Math.abs(dy)>Math.abs(dx)){catalogPosition=dy<0?1:0;show(catalogPosition?"catalog2":"catalog");}
- },{passive:true});
- game.addEventListener("wheel",e=>{
-  if(current!=="catalog"&&current!=="catalog2")return;
-  catalogPosition=e.deltaY>0?1:0;show(catalogPosition?"catalog2":"catalog");
- },{passive:true});
+(()=>{
+const $=s=>document.querySelector(s),pages=["home","attempts","catalog","rewards"];
+let balance=Number(localStorage.getItem("cableBalance")||3251);
+let freeUsed=localStorage.getItem("cableFreeDate")===new Date().toLocaleDateString("en-CA");
+let prizes=JSON.parse(localStorage.getItem("cablePrizes")||"[]");
+const products=[
+ ["📱","Скидка 90% на iPhone 18 Pro","-90%"],["🧺","До 1 года подписки Иви","ДО 1 ГОДА"],["🚙","Автомобиль VOLGA K40","VOLGA K40"],["🍵","Чай за 1 рубль","1 ₽"],["🧴","Бытовая химия за 1 ₽","1 ₽"],["🍚","Крупы и макароны за 1 рубль","1 ₽"]
+];
+const rewardSeed=[
+ ["🍫","Скидка 20% на полезные десерты ProteinRex","3 декабря","23:51:47","-20%"],
+ ["🍳","Скидка 23% на технику Polaris","4 декабря","Ещё 1 день","-23%"],
+ ["🥂","Скидка 15% на посуду Bohemia","4 декабря","Ещё 1 день","-15%"],
+ ["🛏️","Скидка 15% на постельное бельё и полотенца","3 декабря","23:51:30","-15%"],
+ ["💊","Скидка 20% на витамины GLS","3 декабря","23:50:16","-20%"],
+ ["🧇","Скидка 23% на технику Kitfort","4 декабря","Ещё 1 день","-23%"]
+];
+function show(name){if(!pages.includes(name))return;pages.forEach(p=>$("#"+p).classList.toggle("active",p===name));$("#app").querySelector("#"+name).scrollTop=0;history.pushState({page:name},"","#"+name)}
+function save(){localStorage.setItem("cableBalance",balance);localStorage.setItem("cablePrizes",JSON.stringify(prizes));if(freeUsed)localStorage.setItem("cableFreeDate",new Date().toLocaleDateString("en-CA"));$("#balance").textContent=balance.toLocaleString("ru-RU");$("#balance2").textContent=balance.toLocaleString("ru-RU")}
+function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function renderCatalog(){$("#catalogGrid").innerHTML=products.map(p=>'<article class="catalog-card"><div class="catalog-art"><span class="emoji">'+p[0]+'</span><span class="sticker">'+p[2]+'</span></div><b>'+p[1]+'</b></article>').join("")}
+function renderRewards(){const own=prizes.map(p=>[p.icon,p.name,p.date,p.timer,p.tag]);const list=own.length?own.concat(rewardSeed):rewardSeed;$("#rewardList").innerHTML=list.map(p=>'<article class="reward"><div class="reward-art">'+p[0]+'<span class="sticker">'+p[4]+'<small style="display:block;font-size:10px;text-align:center">48 часов</small></span></div><div class="reward-copy"><b>'+p[1]+'</b><small>Получен '+p[2]+'</small><span class="timer">◷ '+p[3]+'</span></div></article>').join("")}
+function updateAttempt(){const h=$("#attemptHeadline"),hint=$("#attemptHint");if(freeUsed){h.innerHTML="ПОПЫТКИ НА СЕГОДНЯ<br>ЗАКОНЧИЛИСЬ";hint.textContent="Бесплатный приз можно получить только раз в день, последующие — за кабелёчки"}else{h.innerHTML="ПЕРВАЯ ПОПЫТКА<br>БЕСПЛАТНО";hint.textContent="Одна бесплатная попытка в день. Следующие попытки — за 5 кабелёчков"}}
+$("#buyTicket").addEventListener("click",()=>{if(balance<60){toast("Не хватает кабелёчков");return}balance-=60;save();toast("Билет куплен!");show("attempts")});
+$("#tryAgain").addEventListener("click",()=>{const cost=freeUsed?5:0;if(balance<cost){toast("Не хватает кабелёчков");return}balance-=cost;freeUsed=true;const item={icon:"🔌",name:"Кабельная находка",date:new Date().toLocaleDateString("ru-RU"),timer:"Ещё 1 день",tag:"🔌"};prizes.unshift(item);save();updateAttempt();renderRewards();toast("Попытка использована! Получена находка")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-page],[data-action]");if(!b)return;if(b.dataset.page){show(b.dataset.page);return}switch(b.dataset.action){case"menu":toast("Меню");break;case"close":toast("Это игровой экран — закрыть нечего");break;case"refresh":save();renderRewards();toast("Обновлено");break;case"how":toast("Покупай билеты, участвуй в розыгрыше и забирай призы");break;case"tasks":toast("Раздел заданий пока не входит в эту сборку");break;case"draws":toast("Розыгрыши скоро появятся");break;case"results":toast("Итоги розыгрыша будут 7 декабря");break}});
+window.addEventListener("popstate",e=>{const p=e.state&&e.state.page||"home";pages.forEach(x=>$("#"+x).classList.toggle("active",x===p))});
+renderCatalog();renderRewards();save();updateAttempt();
 })();
 </script>
-</body>
-</html>
+</body></html>
