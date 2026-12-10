@@ -57,3 +57,4 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 .more{display:block;width:100%;min-height:54px;border-radius:30px;background:#d9ccff;color:#2a0a7a;font-weight:900;text-transform:uppercase;margin:10px 0}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#17005f;border-radius:14px;padding:11px 16px;opacity:0;transition:.2s;pointer-events:none;max-width:90%;text-align:center;z-index:30}
 #toast.s{opacity:1;transform:translate(-50%,0)}
+#p-reel.ovl #go,#p-reel.ovl .hint{visibility:hidden}

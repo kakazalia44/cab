@@ -58,10 +58,10 @@ function show(w){
  S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});save();
  const st=Array.from({length:12},()=>`<span class="st" style="left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${Math.random()*1.6}s">✦</span>`).join('');
  $('#ov').innerHTML=`<div class="top"><span></span><span></span><button class="ib f" id="x">×</button></div><h1 class="ttl big">${w[1]}</h1><div class="pa">${st}${art(w)}${stk(w)}</div><div class="txt">${desc(w)}</div><button class="more" id="mr">Подробнее о призе</button><button class="yb" id="ag">Поймать ещё за 5 🔌</button>`;
- $('#ov').classList.add('on');
- $('#x').onclick=()=>{$('#ov').classList.remove('on');busy=0};
+ $('#ov').classList.add('on');$('#p-reel').classList.add('ovl');
+ $('#x').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0};
  $('#mr').onclick=()=>toast('Подробности у Анатолия в инстаграме');
- $('#ag').onclick=()=>{$('#ov').classList.remove('on');busy=0;start()};
+ $('#ag').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0;start()};
 }
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
