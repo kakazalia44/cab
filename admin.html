@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Админка Кабелевска</title><link rel="stylesheet" href="style.css">
+<style>body{overflow:auto}main{max-width:480px;margin:auto;padding:16px}label{display:block;margin:16px 0 6px;color:#e3caff}input,select{width:100%;padding:12px;border-radius:12px;border:0;font:inherit;color:#222}.ch{display:inline-flex;gap:8px;align-items:center;background:#190064;border-radius:12px;padding:8px 10px;margin:4px 4px 0 0}.b{margin:8px 8px 0 0;background:#ffca28;color:#7e2500;border-radius:14px;padding:12px 14px;font-weight:900}a{color:#fff2b6}</style></head>
+<body><main><h1 class="ttl">Админка Кабелевска</h1>
+<label>Кабелёчки на балансе</label><input id="b" type="number">
+<label>Очередь призов по порядку выпадения. Пусто — случайно, без ценных</label>
+<select id="sel"></select><button class="b" id="add">Добавить в очередь</button><button class="b" id="clr">Очистить очередь</button><div id="q"></div>
+<label>Сброс</label>
+<button class="b" id="r1">Вернуть бесплатную попытку</button><button class="b" id="r2">Очистить мои призы</button><button class="b" id="r3">Стереть всё</button>
+<p><a href="index.html">← Вернуться в игру</a></p></main>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s);let S={bal:3251,free:'',loot:[],q:[]};
+try{Object.assign(S,JSON.parse(localStorage.kab2||'{}'))}catch(e){}
+const save=()=>{try{localStorage.kab2=JSON.stringify(S)}catch(e){}draw()};
+$('#sel').innerHTML=P.map(p=>`<option value="${p[0]}">${p[4]=='v'?'★ ':''}${p[1]}</option>`).join('');
+function draw(){$('#b').value=S.bal;$('#q').innerHTML=S.q.map((id,i)=>`<span class="ch">${i+1}. ${P.find(p=>p[0]==id)[1]} <button data-i="${i}">✕</button></span>`).join('')||'<p>Очередь пуста: призы выпадают случайно.</p>'}
+$('#b').onchange=e=>{S.bal=+e.target.value||0;save()};
+$('#add').onclick=()=>{S.q.push($('#sel').value);save()};
+$('#clr').onclick=()=>{S.q=[];save()};
+$('#q').onclick=e=>{const i=e.target.dataset.i;if(i!=null){S.q.splice(+i,1);save()}};
+$('#r1').onclick=()=>{S.free='';save();alert('Бесплатная попытка вернулась')};
+$('#r2').onclick=()=>{S.loot=[];save();alert('Призы очищены')};
+$('#r3').onclick=()=>{if(confirm('Стереть всё?')){localStorage.removeItem('kab2');S={bal:3251,free:'',loot:[],q:[]};draw()}};
+draw();</script></body></html>

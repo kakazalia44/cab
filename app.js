@@ -1,0 +1,73 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=v=>String(v).padStart(2,'0');
+const day=()=>new Date().toLocaleDateString('en-CA');
+let S={bal:3251,free:'',loot:[],q:[]};
+try{Object.assign(S,JSON.parse(localStorage.kab2||'{}'))}catch(e){}
+const save=()=>{try{localStorage.kab2=JSON.stringify(S)}catch(e){}ui()};
+const byId=id=>P.find(p=>p[0]==id),isKw=p=>p[0].startsWith('kw');
+const art=p=>isKw(p)?`<div class="kw"><b>${p[2]} ⚡</b><small>Киловатт</small></div>`:`<img src="img/${p[5]||p[0]}.webp" alt="">`;
+const stk=p=>isKw(p)?'':`<span class="stk">${p[2]}${p[3]?`<small>${p[3]}</small>`:''}</span>`;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('s'),2200)};
+const left=x=>{const ms=x-Date.now();if(ms<=0)return'Срок истёк';if(ms>864e5)return'Ещё '+Math.ceil(ms/864e5)+' дн.';const s=ms/1e3|0;return pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
+const desc=p=>(isKw(p)?'Киловатты зачисляются на счёт Анатолия и списываются за свет. Не суммируются с долгами за электричество.':p[0]=='car'?'Автомобиль СМЗ-С3Д выдаётся по акту. Зарядка и бензин в комплект не входят, шнур тоже.':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'Баллы Кабель Тревел можно потратить на перелёт и отель. Вилку возьмите с собой.':p[3]?'Скидка действует 48 часов с момента получения.\n\nСкидкой можно воспользоваться 1 раз. Анатолий проверил: шнур не запутается, а вилка встанет в розетку.':'Товар за 1 рубль. Один товар в одни руки, шнур в комплект не входит.\n\nЗабрать можно в течение 48 часов.').replace(/\n/g,'<br>');
+const stack=['home'];
+function go(n,b){$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));if(!b&&stack[stack.length-1]!=n)stack.push(n);ui()}
+const back=()=>{if(stack.length>1)stack.pop();go(stack[stack.length-1],1)};
+function ui(){
+ $$('[data-bal]').forEach(e=>e.textContent=S.bal.toLocaleString('ru-RU'));
+ $('#cat').innerHTML=P.map(p=>`<div class="card"><div class="ca">${art(p)}${stk(p)}</div><span>${p[1]}</span></div>`).join('');
+ $('#loot').innerHTML=S.loot.length?S.loot.map(l=>{const p=byId(l.id);return`<div class="rw"><div class="ra">${art(p)}${stk(p)}</div><div>${p[1]}<small>Получен ${l.d}</small><span class="tm" data-x="${l.x}">◷ ${left(l.x)}</span></div></div>`}).join(''):'<div class="empty">🎒<br>Пока пусто. Поймайте приз!</div>';
+ const u=S.free==day();$('#go').innerHTML=u?'Поймать ещё за 5 🔌':'Поймать приз';
+ $('#hint').textContent=u?'Бесплатный приз можно получить только раз в день, последующие — за кабелёчки':'Первая попытка в день бесплатно';
+}
+setInterval(()=>$$('[data-x]').forEach(e=>e.textContent='◷ '+left(+e.dataset.x)),1000);
+/* прокрутка призов */
+const L=48,SP=165;let pos=0,spin=null,busy=0,pool=[];
+const mod=k=>(k%L+L)%L,rnd=any=>{const a=P.filter(p=>any||p[4]!='v');return a[Math.random()*a.length|0]};
+const strip=Array.from({length:L},()=>rnd(1));
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='it';$('#reel').append(d);pool.push(d)}
+function frame(now){
+ requestAnimationFrame(frame);
+ if(!$('#p-reel').classList.contains('on'))return;
+ if(spin){const t=Math.min(1,(now-spin.t0)/spin.dur);pos=spin.a+(spin.b-spin.a)*(1-Math.pow(1-t,3.4));if(t>=1){const w=spin.w;spin=null;pos=Math.round(pos);grab(w)}}
+ else if(!busy)pos+=.004;
+ const c=$('#reel').clientHeight/2,f=Math.floor(pos);
+ pool.forEach((d,j)=>{const k=f+j-2,p=strip[mod(k)],o=k-pos,a=Math.abs(o);
+  if(d.dataset.p!=p[0]){d.dataset.p=p[0];d.innerHTML=art(p)+stk(p)}
+  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP-85}px) scale(${1.28-.34*Math.min(a,1.7)/1.7}) rotate(${Math.sin(k*2.3)*4}deg)`;
+  d.style.opacity=a>2.4?0:1;d.style.zIndex=10-Math.round(a*2)})
+}
+requestAnimationFrame(frame);
+function start(){
+ if(spin||busy)return;
+ const cost=S.free==day()?5:0;if(S.bal<cost)return toast('Не хватает кабелёчков');
+ S.bal-=cost;S.free=day();
+ const w=(S.q.length&&byId(S.q.shift()))||rnd(0),T0=Math.ceil(pos)+30,v=P.filter(p=>p[4]=='v'&&p!=w);
+ strip[mod(T0)]=w;strip[mod(T0+(Math.random()<.5?1:-1))]=v[Math.random()*v.length|0];
+ save();busy=1;spin={a:pos,b:T0,t0:performance.now(),dur:5600,w};
+}
+/* шнуры с вилками */
+function cords(e,cy,W,tx){const x=-60+(tx+60)*e;
+ ['L','R'].forEach(k=>{const g=$('#c'+k);g.setAttribute('transform',k=='R'?`translate(${W},0) scale(-1,1)`:'');
+  g.firstElementChild.setAttribute('d',`M-70 ${cy+20} Q${x/2} ${cy+20+60*(1-e)} ${x-46} ${cy}`);
+  g.lastElementChild.setAttribute('transform',`translate(${x},${cy})`)})}
+function grab(w){
+ const W=$('#cords').clientWidth,r=$('#reel'),cy=r.offsetTop+r.clientHeight/2,tx=W/2-104,t0=performance.now();
+ (function st(n){const t=Math.min(1,(n-t0)/800);cords(1-Math.pow(1-t,3),cy,W,tx);if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(0,cy,W,tx)},350)})(t0);
+}
+function show(w){
+ S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});save();
+ const st=Array.from({length:12},()=>`<span class="st" style="left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${Math.random()*1.6}s">✦</span>`).join('');
+ $('#ov').innerHTML=`<div class="top"><span></span><span></span><button class="ib f" id="x">×</button></div><h1 class="ttl big">${w[1]}</h1><div class="pa">${st}${art(w)}${stk(w)}</div><div class="txt">${desc(w)}</div><button class="more" id="mr">Подробнее о призе</button><button class="yb" id="ag">Поймать ещё за 5 🔌</button>`;
+ $('#ov').classList.add('on');
+ $('#x').onclick=()=>{$('#ov').classList.remove('on');busy=0};
+ $('#mr').onclick=()=>toast('Подробности у Анатолия в инстаграме');
+ $('#ag').onclick=()=>{$('#ov').classList.remove('on');busy=0;start()};
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+ if(e.target.closest('[data-back]'))return back();
+ const t=e.target.closest('[data-t]');if(t)toast(t.dataset.t);
+});
+$('#go').onclick=start;
+let taps=0,tt;$('#logo').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5)location.href='admin.html'};
+ui();
