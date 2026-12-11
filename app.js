@@ -22,19 +22,19 @@ function ui(){
 const hintTxt=()=>{if(S.free!=day())return'Первая попытка в день бесплатно';const n=new Date(),s=(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1e3|0;return'Бесплатный приз можно поймать через '+pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
 let dk=day();setInterval(()=>{$$('[data-x]').forEach(e=>e.textContent='◷ '+left(+e.dataset.x));$('#hint').textContent=hintTxt();if(dk!=day()){dk=day();ui()}},1000);
 /* прокрутка призов */
-const L=96,SP=125;let pos=0,spin=null,busy=0,pool=[];
+const L=160,SP=125;let zoom=1;let pos=0,spin=null,busy=0,pool=[];
 const mod=k=>(k%L+L)%L,rnd=any=>{const a=P.filter(p=>any||p[4]!='v');return a[Math.random()*a.length|0]};
 const strip=Array.from({length:L},()=>rnd(1));
 for(let i=0;i<6;i++){const d=document.createElement('div');d.className='it';$('#reel').append(d);pool.push(d)}
 function frame(now){
  requestAnimationFrame(frame);
  if(!$('#p-reel').classList.contains('on'))return;
- if(spin){const t=Math.min(1,(now-spin.t0)/spin.dur);pos=spin.a+(spin.b-spin.a)*(1-Math.pow(1-t,3.2));if(t>.4)cords(18+6*Math.sin(now/200));if(t>=1){const w=spin.w;spin=null;pos=Math.round(pos);grab(w)}}
- else if(!busy)pos+=.004;
+ if(spin){const t=Math.min(1,(now-spin.t0)/spin.dur);pos=spin.a+(spin.b-spin.a)*(1-Math.pow(1-t,3.6));zoom+=((t<.88?0:1)-zoom)*.08;const k=Math.min(1,Math.max(0,(t-.25)/.12));if(k>0)cords(-60+78*(.5-Math.cos(Math.PI*k)/2)+(k==1?6*Math.sin(now/200):0));if(t>=1){const w=spin.w;spin=null;pos=Math.round(pos);grab(w)}}
+ else{zoom+=(1-zoom)*.08;if(!busy)pos+=.004}
  const c=$('#reel').clientHeight/2,f=Math.floor(pos);
  pool.forEach((d,j)=>{const k=f+j-2,p=strip[mod(k)],o=k-pos,a=Math.abs(o);
   if(d.dataset.p!=p[0]){d.dataset.p=p[0];d.innerHTML=art(p)+stk(p)}
-  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP-52}px) scale(${1.1-.3*Math.min(a,1.7)/1.7}) rotate(${Math.sin(k*2.3)*4}deg)`;
+  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP+Math.sign(o)*Math.min(a,1)*38*zoom-52}px) scale(${1-.2*Math.min(a,1.7)/1.7+zoom*.7*Math.max(0,1-a)}) rotate(${Math.sin(k*2.3)*4}deg)`;
   d.style.opacity=a>2.4?0:1;d.style.zIndex=10-Math.round(a*2)})
 }
 requestAnimationFrame(frame);
@@ -42,7 +42,7 @@ function start(){
  if(spin||busy)return;
  const cost=S.free==day()?5:0;if(S.bal<cost)return toast('Не хватает кабелёчков');
  S.bal-=cost;S.free=day();
- const w=(S.q.length&&byId(S.q.shift()))||rnd(0),T0=Math.ceil(pos)+44,v=P.filter(p=>p[4]=='v'&&p!=w);
+ const w=(S.q.length&&byId(S.q.shift()))||rnd(0),T0=Math.ceil(pos)+80,v=P.filter(p=>p[4]=='v'&&p!=w);
  strip[mod(T0)]=w;strip[mod(T0+(Math.random()<.5?1:-1))]=v[Math.random()*v.length|0];
  $('#p-reel').classList.add('spin');save();busy=1;spin={a:pos,b:T0,t0:performance.now(),dur:11500,w};
 }
@@ -54,7 +54,7 @@ function cords(x){const{W,cy}=gm();
   g.lastElementChild.setAttribute('transform',`translate(${x},${cy})`)})}
 function grab(w){
  const{tx}=gm(),t0=performance.now();
- (function st(n){const t=Math.min(1,(n-t0)/800);cords(18+(tx-18)*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(-60)},350)})(t0);
+ (function st(n){const t=Math.min(1,(n-t0)/1100);cords(18+(tx-18)*(.5-Math.cos(Math.PI*t)/2));if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(-60)},350)})(t0);
 }
 function show(w){
  S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});save();
