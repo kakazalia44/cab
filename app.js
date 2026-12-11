@@ -34,7 +34,7 @@ function frame(now){
  const c=$('#reel').clientHeight/2,f=Math.floor(pos);
  pool.forEach((d,j)=>{const k=f+j-2,p=strip[mod(k)],o=k-pos,a=Math.abs(o);
   if(d.dataset.p!=p[0]){d.dataset.p=p[0];d.innerHTML=art(p)+stk(p)}
-  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP+Math.sign(o)*Math.min(a,1)*38*zoom-52}px) scale(${1-.2*Math.min(a,1.7)/1.7+zoom*.7*Math.max(0,1-a)}) rotate(${Math.sin(k*2.3)*4}deg)`;
+  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP+Math.sign(o)*Math.min(a,1)*(10+28*zoom)-52}px) scale(${1.1-.2*Math.min(a,1.7)/1.7+(.3+zoom*.3)*Math.max(0,1-a)}) rotate(${Math.sin(k*2.3)*4}deg)`;
   d.style.opacity=a>2.4?0:1;d.style.zIndex=10-Math.round(a*2)})
 }
 requestAnimationFrame(frame);
