@@ -10,7 +10,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('s');clearTi
 const left=x=>{const ms=x-Date.now();if(ms<=0)return'Срок истёк';if(ms>864e5)return'Ещё '+Math.ceil(ms/864e5)+' дн.';const s=ms/1e3|0;return pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
 const desc=p=>(isKw(p)?'Киловатты зачисляются на счёт Анатолия и списываются за свет. Не суммируются с долгами за электричество.':p[0]=='car'?'Автомобиль СМЗ-С3Д выдаётся по акту. Зарядка и бензин в комплект не входят, шнур тоже.':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'Баллы Кабель Тревел можно потратить на перелёт и отель. Вилку возьмите с собой.':p[3]?'Скидка действует 48 часов с момента получения.\n\nСкидкой можно воспользоваться 1 раз. Анатолий проверил: шнур не запутается, а вилка встанет в розетку.':'Товар за 1 рубль. Один товар в одни руки, шнур в комплект не входит.\n\nЗабрать можно в течение 48 часов.').replace(/\n/g,'<br>');
 const stack=['home'];
-function go(n,b){$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));if(!b&&stack[stack.length-1]!=n)stack.push(n);ui()}
+function go(n,b){$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));if(!b&&stack[stack.length-1]!=n)stack.push(n);if(n=='reel')cords(-60);ui()}
 const back=()=>{if(stack.length>1)stack.pop();go(stack[stack.length-1],1)};
 function ui(){
  $$('[data-bal]').forEach(e=>e.textContent=S.bal.toLocaleString('ru-RU'));
@@ -22,7 +22,7 @@ function ui(){
 const hintTxt=()=>{if(S.free!=day())return'Первая попытка в день бесплатно';const n=new Date(),s=(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1e3|0;return'Бесплатный приз можно поймать через '+pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
 let dk=day();setInterval(()=>{$$('[data-x]').forEach(e=>e.textContent='◷ '+left(+e.dataset.x));$('#hint').textContent=hintTxt();if(dk!=day()){dk=day();ui()}},1000);
 /* прокрутка призов */
-const L=96,SP=165;let pos=0,spin=null,busy=0,pool=[];
+const L=96,SP=135;let pos=0,spin=null,busy=0,pool=[];
 const mod=k=>(k%L+L)%L,rnd=any=>{const a=P.filter(p=>any||p[4]!='v');return a[Math.random()*a.length|0]};
 const strip=Array.from({length:L},()=>rnd(1));
 for(let i=0;i<6;i++){const d=document.createElement('div');d.className='it';$('#reel').append(d);pool.push(d)}
@@ -34,7 +34,7 @@ function frame(now){
  const c=$('#reel').clientHeight/2,f=Math.floor(pos);
  pool.forEach((d,j)=>{const k=f+j-2,p=strip[mod(k)],o=k-pos,a=Math.abs(o);
   if(d.dataset.p!=p[0]){d.dataset.p=p[0];d.innerHTML=art(p)+stk(p)}
-  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP-85}px) scale(${1.28-.34*Math.min(a,1.7)/1.7}) rotate(${Math.sin(k*2.3)*4}deg)`;
+  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP-68}px) scale(${1.05-.3*Math.min(a,1.7)/1.7}) rotate(${Math.sin(k*2.3)*4}deg)`;
   d.style.opacity=a>2.4?0:1;d.style.zIndex=10-Math.round(a*2)})
 }
 requestAnimationFrame(frame);
@@ -47,7 +47,7 @@ function start(){
  $('#p-reel').classList.add('spin');save();busy=1;spin={a:pos,b:T0,t0:performance.now(),dur:11500,w};
 }
 /* шнуры с вилками */
-const gm=()=>{const W=$('#cords').clientWidth,r=$('#reel');return{W,cy:r.offsetTop+r.clientHeight/2,tx:W/2-104}};
+const gm=()=>{const W=$('#cords').clientWidth,r=$('#reel');return{W,cy:r.offsetTop+r.clientHeight/2,tx:W/2-90}};
 function cords(x){const{W,cy}=gm();
  ['L','R'].forEach(k=>{const g=$('#c'+k);g.setAttribute('transform',k=='R'?`translate(${W},0) scale(-1,1)`:'');
   g.firstElementChild.setAttribute('d',`M-70 ${cy+20} Q${x/2} ${cy+20+40*Math.max(0,1-(x+60)/150)} ${x-46} ${cy}`);
@@ -63,7 +63,7 @@ function show(w){
  $('#ov').classList.add('on');$('#p-reel').classList.add('ovl');$('#p-reel').classList.remove('spin');
  $('#x').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0};
  $('#mr').onclick=()=>toast('Подробности у Анатолия в инстаграме');
- $('#ag').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0;start()};
+ $('#ag').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0};
 }
 function sheet(i){const l=S.loot[i],p=byId(l.id),b=isKw(p)?'Потратить киловатты':p[0][0]=='t'&&p[4]=='m'?'Потратить баллы':p[0]=='car'?'Забрать автомобиль':p[3]?'К товарам':'Забрать за 1 ₽';
  $('#sh').innerHTML=`<div class="sheet"><div class="sb">${art(p)}${stk(p)}<button class="ib f" id="sx">×</button></div><div class="sc"><h2>Ваш приз: ${p[1]}</h2><small>Получен ${l.d}</small><p>${desc(p)}</p></div><button class="yb" id="sg" style="width:calc(100% - 32px);margin:0 16px">${b}</button></div>`;
