@@ -15,20 +15,21 @@ const back=()=>{if(stack.length>1)stack.pop();go(stack[stack.length-1],1)};
 function ui(){
  $$('[data-bal]').forEach(e=>e.textContent=S.bal.toLocaleString('ru-RU'));
  $('#cat').innerHTML=P.map(p=>`<div class="card"><div class="ca">${art(p)}${stk(p)}</div><span>${p[1]}</span></div>`).join('');
- $('#loot').innerHTML=S.loot.length?S.loot.map(l=>{const p=byId(l.id);return`<div class="rw"><div class="ra">${art(p)}${stk(p)}</div><div>${p[1]}<small>Получен ${l.d}</small><span class="tm" data-x="${l.x}">◷ ${left(l.x)}</span></div></div>`}).join(''):'<div class="empty">🎒<br>Пока пусто. Поймайте приз!</div>';
+ $('#loot').innerHTML=S.loot.length?S.loot.map((l,i)=>{const p=byId(l.id);return`<div class="rw" data-i="${i}"><div class="ra">${art(p)}${stk(p)}</div><div>${p[1]}<small>Получен ${l.d}</small><span class="tm" data-x="${l.x}">◷ ${left(l.x)}</span></div></div>`}).join(''):'<div class="empty">🎒<br>Пока пусто. Поймайте приз!</div>';
  const u=S.free==day();$('#go').innerHTML=u?'Поймать ещё за 5 🔌':'Поймать приз';
- $('#hint').textContent=u?'Бесплатный приз можно получить только раз в день, последующие — за кабелёчки':'Первая попытка в день бесплатно';
+ $('#hint').textContent=hintTxt();
 }
-setInterval(()=>$$('[data-x]').forEach(e=>e.textContent='◷ '+left(+e.dataset.x)),1000);
+const hintTxt=()=>{if(S.free!=day())return'Первая попытка в день бесплатно';const n=new Date(),s=(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1e3|0;return'Бесплатный приз можно поймать через '+pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
+let dk=day();setInterval(()=>{$$('[data-x]').forEach(e=>e.textContent='◷ '+left(+e.dataset.x));$('#hint').textContent=hintTxt();if(dk!=day()){dk=day();ui()}},1000);
 /* прокрутка призов */
-const L=48,SP=165;let pos=0,spin=null,busy=0,pool=[];
+const L=96,SP=165;let pos=0,spin=null,busy=0,pool=[];
 const mod=k=>(k%L+L)%L,rnd=any=>{const a=P.filter(p=>any||p[4]!='v');return a[Math.random()*a.length|0]};
 const strip=Array.from({length:L},()=>rnd(1));
 for(let i=0;i<6;i++){const d=document.createElement('div');d.className='it';$('#reel').append(d);pool.push(d)}
 function frame(now){
  requestAnimationFrame(frame);
  if(!$('#p-reel').classList.contains('on'))return;
- if(spin){const t=Math.min(1,(now-spin.t0)/spin.dur);pos=spin.a+(spin.b-spin.a)*(1-Math.pow(1-t,3.4));if(t>=1){const w=spin.w;spin=null;pos=Math.round(pos);grab(w)}}
+ if(spin){const t=Math.min(1,(now-spin.t0)/spin.dur);pos=spin.a+(spin.b-spin.a)*(1-Math.pow(1-t,3.2));if(t>.4)cords(18+6*Math.sin(now/200));if(t>=1){const w=spin.w;spin=null;pos=Math.round(pos);grab(w)}}
  else if(!busy)pos+=.004;
  const c=$('#reel').clientHeight/2,f=Math.floor(pos);
  pool.forEach((d,j)=>{const k=f+j-2,p=strip[mod(k)],o=k-pos,a=Math.abs(o);
@@ -41,33 +42,38 @@ function start(){
  if(spin||busy)return;
  const cost=S.free==day()?5:0;if(S.bal<cost)return toast('Не хватает кабелёчков');
  S.bal-=cost;S.free=day();
- const w=(S.q.length&&byId(S.q.shift()))||rnd(0),T0=Math.ceil(pos)+30,v=P.filter(p=>p[4]=='v'&&p!=w);
+ const w=(S.q.length&&byId(S.q.shift()))||rnd(0),T0=Math.ceil(pos)+44,v=P.filter(p=>p[4]=='v'&&p!=w);
  strip[mod(T0)]=w;strip[mod(T0+(Math.random()<.5?1:-1))]=v[Math.random()*v.length|0];
- save();busy=1;spin={a:pos,b:T0,t0:performance.now(),dur:5600,w};
+ $('#p-reel').classList.add('spin');save();busy=1;spin={a:pos,b:T0,t0:performance.now(),dur:11500,w};
 }
 /* шнуры с вилками */
-function cords(e,cy,W,tx){const x=-60+(tx+60)*e;
+const gm=()=>{const W=$('#cords').clientWidth,r=$('#reel');return{W,cy:r.offsetTop+r.clientHeight/2,tx:W/2-104}};
+function cords(x){const{W,cy}=gm();
  ['L','R'].forEach(k=>{const g=$('#c'+k);g.setAttribute('transform',k=='R'?`translate(${W},0) scale(-1,1)`:'');
-  g.firstElementChild.setAttribute('d',`M-70 ${cy+20} Q${x/2} ${cy+20+60*(1-e)} ${x-46} ${cy}`);
+  g.firstElementChild.setAttribute('d',`M-70 ${cy+20} Q${x/2} ${cy+20+40*Math.max(0,1-(x+60)/150)} ${x-46} ${cy}`);
   g.lastElementChild.setAttribute('transform',`translate(${x},${cy})`)})}
 function grab(w){
- const W=$('#cords').clientWidth,r=$('#reel'),cy=r.offsetTop+r.clientHeight/2,tx=W/2-104,t0=performance.now();
- (function st(n){const t=Math.min(1,(n-t0)/800);cords(1-Math.pow(1-t,3),cy,W,tx);if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(0,cy,W,tx)},350)})(t0);
+ const{tx}=gm(),t0=performance.now();
+ (function st(n){const t=Math.min(1,(n-t0)/800);cords(18+(tx-18)*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(-60)},350)})(t0);
 }
 function show(w){
  S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});save();
  const st=Array.from({length:12},()=>`<span class="st" style="left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${Math.random()*1.6}s">✦</span>`).join('');
  $('#ov').innerHTML=`<div class="top"><span></span><span></span><button class="ib f" id="x">×</button></div><h1 class="ttl big">${w[1]}</h1><div class="pa">${st}${art(w)}${stk(w)}</div><div class="txt">${desc(w)}</div><button class="more" id="mr">Подробнее о призе</button><button class="yb" id="ag">Поймать ещё за 5 🔌</button>`;
- $('#ov').classList.add('on');$('#p-reel').classList.add('ovl');
+ $('#ov').classList.add('on');$('#p-reel').classList.add('ovl');$('#p-reel').classList.remove('spin');
  $('#x').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0};
  $('#mr').onclick=()=>toast('Подробности у Анатолия в инстаграме');
  $('#ag').onclick=()=>{$('#ov').classList.remove('on');$('#p-reel').classList.remove('ovl');busy=0;start()};
 }
+function sheet(i){const l=S.loot[i],p=byId(l.id),b=isKw(p)?'Потратить киловатты':p[0][0]=='t'&&p[4]=='m'?'Потратить баллы':p[0]=='car'?'Забрать автомобиль':p[3]?'К товарам':'Забрать за 1 ₽';
+ $('#sh').innerHTML=`<div class="sheet"><div class="sb">${art(p)}${stk(p)}<button class="ib f" id="sx">×</button></div><div class="sc"><h2>Ваш приз: ${p[1]}</h2><small>Получен ${l.d}</small><p>${desc(p)}</p></div><button class="yb" id="sg" style="width:calc(100% - 32px);margin:0 16px">${b}</button></div>`;
+ $('#sh').classList.add('on');$('#sh').onclick=e=>{if(e.target.id=='sh'||e.target.id=='sx')$('#sh').classList.remove('on')};$('#sg').onclick=()=>toast('Анатолий уже собирает ваш заказ')}
 document.addEventListener('click',e=>{
+ const r=e.target.closest('.rw');if(r)return sheet(+r.dataset.i);
  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
  if(e.target.closest('[data-back]'))return back();
  const t=e.target.closest('[data-t]');if(t)toast(t.dataset.t);
 });
 $('#go').onclick=start;
 let taps=0,tt;$('#logo').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5)location.href='admin.html'};
-ui();
+cords(-60);ui();
