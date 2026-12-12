@@ -10,7 +10,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('s');clearTi
 const left=x=>{const ms=x-Date.now();if(ms<=0)return'Срок истёк';if(ms>864e5)return'Ещё '+Math.ceil(ms/864e5)+' дн.';const s=ms/1e3|0;return pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
 const desc=p=>(isKw(p)?'Киловатты зачисляются на счёт Анатолия и списываются за свет. Не суммируются с долгами за электричество.':p[0]=='car'?'Автомобиль СМЗ-С3Д выдаётся по акту. Зарядка и бензин в комплект не входят, шнур тоже.':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'Баллы Кабель Тревел можно потратить на перелёт и отель. Вилку возьмите с собой.':p[3]?'Скидка действует 48 часов с момента получения.\n\nСкидкой можно воспользоваться 1 раз. Анатолий проверил: шнур не запутается, а вилка встанет в розетку.':'Товар за 1 рубль. Один товар в одни руки, шнур в комплект не входит.\n\nЗабрать можно в течение 48 часов.').replace(/\n/g,'<br>');
 const stack=['home'];
-function go(n,b){$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));if(!b&&stack[stack.length-1]!=n)stack.push(n);if(n=='reel')cords(-60);ui()}
+function go(n,b){$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));if(!b&&stack[stack.length-1]!=n)stack.push(n);if(n=='reel'){cords(-60);resetReel()}ui()}
 const back=()=>{if(stack.length>1)stack.pop();go(stack[stack.length-1],1)};
 function ui(){
  $$('[data-bal]').forEach(e=>e.textContent=S.bal.toLocaleString('ru-RU'));
@@ -22,9 +22,12 @@ function ui(){
 const hintTxt=()=>{if(S.free!=day())return'Первая попытка в день бесплатно';const n=new Date(),s=(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1e3|0;return'Бесплатный приз можно поймать через '+pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
 let dk=day();setInterval(()=>{$$('[data-x]').forEach(e=>e.textContent='◷ '+left(+e.dataset.x));$('#hint').textContent=hintTxt();if(dk!=day()){dk=day();ui()}},1000);
 /* прокрутка призов */
-const L=160,SP=125;let zoom=1;let pos=0,spin=null,busy=0,pool=[];
+const L=160,SP=185;let zoom=1;let pos=0,spin=null,busy=0,pool=[];
 const mod=k=>(k%L+L)%L,rnd=any=>{const a=P.filter(p=>any||p[4]!='v');return a[Math.random()*a.length|0]};
-const strip=Array.from({length:L},()=>rnd(1));
+const grp=p=>isKw(p)?'k':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'t':p[4]=='v'?'v':p[0];
+let strip=[];
+function ok(p,i){for(let j=1;j<=6;j++)for(const q of[strip[mod(i-j)],strip[mod(i+j)]])if(q&&(q==p||j==1&&grp(q)==grp(p)))return 0;return 1}
+function resetReel(){strip=Array(L).fill(0);strip[0]=byId('car');for(let i=1;i<L;i++){const c=P.filter(p=>ok(p,i));strip[i]=c.length?c[Math.random()*c.length|0]:rnd(1)}pos=0}
 for(let i=0;i<6;i++){const d=document.createElement('div');d.className='it';$('#reel').append(d);pool.push(d)}
 function frame(now){
  requestAnimationFrame(frame);
@@ -34,20 +37,22 @@ function frame(now){
  const c=$('#reel').clientHeight/2,f=Math.floor(pos);
  pool.forEach((d,j)=>{const k=f+j-2,p=strip[mod(k)],o=k-pos,a=Math.abs(o);
   if(d.dataset.p!=p[0]){d.dataset.p=p[0];d.innerHTML=art(p)+stk(p)}
-  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP+Math.sign(o)*Math.min(a,1)*(10+28*zoom)-52}px) scale(${1.1-.2*Math.min(a,1.7)/1.7+(.3+zoom*.3)*Math.max(0,1-a)}) rotate(${Math.sin(k*2.3)*4}deg)`;
+  d.style.transform=`translate(calc(-50% + ${Math.sin(k*1.9)*16}px),${c+o*SP+Math.sign(o)*Math.min(a,1)*20*zoom-52}px) scale(${.85+(1-zoom)*.45-.15*Math.min(a,1.7)/1.7+(.25+zoom*.6)*Math.max(0,1-a)}) rotate(${Math.sin(k*2.3)*4}deg)`;
   d.style.opacity=a>2.4?0:1;d.style.zIndex=10-Math.round(a*2)})
 }
-requestAnimationFrame(frame);
+resetReel();requestAnimationFrame(frame);
 function start(){
  if(spin||busy)return;
  const cost=S.free==day()?5:0;if(S.bal<cost)return toast('Не хватает кабелёчков');
  S.bal-=cost;S.free=day();
  const w=(S.q.length&&byId(S.q.shift()))||rnd(0),T0=Math.ceil(pos)+80,v=P.filter(p=>p[4]=='v'&&p!=w);
- strip[mod(T0)]=w;strip[mod(T0+(Math.random()<.5?1:-1))]=v[Math.random()*v.length|0];
+ for(let d=-6;d<=6;d++)if(d&&strip[mod(T0+d)]==w)strip[mod(T0+d)]=rnd(0)==w?P[1]:rnd(0);
+ const n=Math.random()<.5?1:-1,nb=w[4]=='v'?P.filter(p=>p[4]!='v'):v;strip[mod(T0)]=w;strip[mod(T0+n)]=nb[Math.random()*nb.length|0];
+ [T0-n,T0+2*n].forEach(i=>{const c=P.filter(p=>ok(p,i)&&grp(p)!=grp(strip[mod(i+(i==T0-n?n:-n))]));if(c.length)strip[mod(i)]=c[Math.random()*c.length|0]});
  $('#p-reel').classList.add('spin');save();busy=1;spin={a:pos,b:T0,t0:performance.now(),dur:11500,w};
 }
 /* шнуры с вилками */
-const gm=()=>{const W=$('#cords').clientWidth,r=$('#reel');return{W,cy:r.offsetTop+r.clientHeight/2,tx:W/2-78}};
+const gm=()=>{const W=$('#cords').clientWidth,r=$('#reel');return{W,cy:r.offsetTop+r.clientHeight/2,tx:W/2-110}};
 function cords(x){const{W,cy}=gm();
  ['L','R'].forEach(k=>{const g=$('#c'+k);g.setAttribute('transform',k=='R'?`translate(${W},0) scale(-1,1)`:'');
   g.firstElementChild.setAttribute('d',`M-70 ${cy+20} Q${x/2} ${cy+20+40*Math.max(0,1-(x+60)/150)} ${x-46} ${cy}`);
@@ -57,7 +62,7 @@ function grab(w){
  (function st(n){const t=Math.min(1,(n-t0)/1100);cords(18+(tx-18)*(.5-Math.cos(Math.PI*t)/2));if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(-60)},350)})(t0);
 }
 function show(w){
- S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});save();
+ S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});resetReel();save();
  const st=Array.from({length:12},()=>`<span class="st" style="left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${Math.random()*1.6}s">✦</span>`).join('');
  $('#ov').innerHTML=`<div class="top"><span></span><span></span><button class="ib f" id="x">×</button></div><h1 class="ttl big">${w[1]}</h1><div class="pa">${st}${art(w)}${stk(w)}</div><div class="txt">${desc(w)}</div><button class="more" id="mr">Подробнее о призе</button><button class="yb" id="ag">Поймать ещё за 5 🔌</button>`;
  $('#ov').classList.add('on');$('#p-reel').classList.add('ovl');$('#p-reel').classList.remove('spin');
