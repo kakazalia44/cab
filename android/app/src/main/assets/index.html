@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кабелевск</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app">
+<section class="pg on" id="p-home">
+ <div class="top"><button class="ib" data-t="Меню Кабелевска">☰</button><div><span class="pill"><span data-bal></span> 🔌</span></div><button class="ib" data-t="Ты уже в Кабелевске">×</button></div>
+ <div class="logo ttl" id="logo">КАБЕЛЕВСК</div>
+ <div class="hero"><img src="img/car.webp" alt=""></div>
+ <p class="lb">Главный приз — автомобиль СМЗ-С3Д</p>
+ <button class="yb" data-go="reel">Поймать приз</button>
+ <div class="menu">
+  <button class="mc" data-go="reel">📦<span>Ящик</span></button>
+  <button class="mc" data-t="Задания скоро появятся">➕<span>Задания</span></button>
+  <button class="mc" data-t="Розыгрыши скоро появятся">🎁<span>Розыгрыши</span></button>
+  <button class="mc" data-t="Итоги подведём позже">🚩<span>Итоги</span></button>
+ </div>
+</section>
+<section class="pg" id="p-reel">
+ <div class="sub"><button class="ib f" data-back>‹</button>Кабелевск<span></span></div>
+ <div class="hd" style="text-align:center"><span class="pill"><span data-bal></span> 🔌</span> <button class="pill" data-go="catalog">🎁 Призы</button></div>
+ <h1 class="ttl big" id="rt">Ящик с призами</h1>
+ <div id="reel"></div>
+ <img id="crate" src="img/crate.webp" alt="">
+ <div id="cords"><img id="pL" src="img/plugL.webp" alt=""><img id="pR" src="img/plugR.webp" alt=""></div>
+ <button class="yb" id="go"></button><div class="hint" id="hint"></div>
+ <div id="ov"></div>
+</section>
+<section class="pg" id="p-catalog">
+ <div class="sub"><button class="ib f" data-back>‹</button>Кабелевск<span></span></div>
+ <h1 class="ttl big" style="text-align:left">Призы из Ящика</h1>
+ <button class="pl" data-go="rewards">🎁<b>Ваши призы</b><span>›</span></button>
+ <div class="grid" id="cat"></div>
+</section>
+<section class="pg" id="p-rewards">
+ <div class="sub"><button class="ib f" data-back>‹</button>Кабелевск<span></span></div>
+ <h1 class="ttl big" style="text-align:left">Ваши призы</h1><div id="loot"></div>
+</section>
+<div id="sh"></div><div id="toast"></div>
+</main>
+<script src="data.js"></script><script src="sound.js"></script><script src="app.js"></script></body></html>
