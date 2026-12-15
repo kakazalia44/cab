@@ -3,12 +3,12 @@ const day=()=>new Date().toLocaleDateString('en-CA');
 let S={bal:3251,free:'',loot:[],q:[]};
 try{Object.assign(S,JSON.parse(localStorage.kab2||'{}'))}catch(e){}
 const save=()=>{try{localStorage.kab2=JSON.stringify(S)}catch(e){}ui()};
-const byId=id=>P.find(p=>p[0]==id),isKw=p=>p[0].startsWith('kw');
+const byId=id=>P.find(p=>p[0]==id),isKw=p=>p[0].startsWith('kw'),isFk=p=>p[0].startsWith('fk'),FK={fk1:1,fk3:3,fk5:5,fk10:10,fk15:15,fk10k:1e4,fk100k:1e5};
 const art=p=>isKw(p)?`<div class="kw"><b>${p[2]} ⚡</b><small>Киловатт</small></div>`:`<img src="img/${p[5]||p[0]}.webp" alt="">`;
-const stk=p=>isKw(p)?'':`<span class="stk">${p[2]}${p[3]?`<small>${p[3]}</small>`:''}</span>`;
+const stk=p=>isKw(p)||isFk(p)?'':`<span class="stk">${p[2]}${p[3]?`<small>${p[3]}</small>`:''}</span>`;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('s'),2200)};
 const left=x=>{const ms=x-Date.now();if(ms<=0)return'Срок истёк';if(ms>864e5)return'Ещё '+Math.ceil(ms/864e5)+' дн.';const s=ms/1e3|0;return pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
-const desc=p=>(isKw(p)?'Киловатты зачисляются на счёт Анатолия и списываются за свет. Не суммируются с долгами за электричество.':p[0]=='car'?'Автомобиль СМЗ-С3Д выдаётся по акту. Зарядка и бензин в комплект не входят, шнур тоже.':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'Баллы Кабель Тревел можно потратить на перелёт и отель. Вилку возьмите с собой.':p[3]?'Скидка действует 48 часов с момента получения.\n\nСкидкой можно воспользоваться 1 раз. Анатолий проверил: шнур не запутается, а вилка встанет в розетку.':'Товар за 1 рубль. Один товар в одни руки, шнур в комплект не входит.\n\nЗабрать можно в течение 48 часов.').replace(/\n/g,'<br>');
+const desc=p=>(isFk(p)?'Кабелёчки сразу зачислены на ваш баланс. Тратьте с умом: в Кабелевске всё стоит кабелёчки.':isKw(p)?'Киловатты зачисляются на счёт Анатолия и списываются за свет. Не суммируются с долгами за электричество.':p[0]=='car'?'Автомобиль СМЗ-С3Д выдаётся по акту. Зарядка и бензин в комплект не входят, шнур тоже.':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'Баллы Кабель Тревел можно потратить на перелёт и отель. Вилку возьмите с собой.':p[3]?'Скидка действует 48 часов с момента получения.\n\nСкидкой можно воспользоваться 1 раз. Анатолий проверил: шнур не запутается, а вилка встанет в розетку.':'Товар за 1 рубль. Один товар в одни руки, шнур в комплект не входит.\n\nЗабрать можно в течение 48 часов.').replace(/\n/g,'<br>');
 const stack=['home'];
 function go(n,b){$$('.pg').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));if(!b&&stack[stack.length-1]!=n)stack.push(n);if(n=='reel'){cords(-60);resetReel()}ui()}
 const back=()=>{if(stack.length>1)stack.pop();go(stack[stack.length-1],1)};
@@ -24,7 +24,7 @@ let dk=day();setInterval(()=>{$$('[data-x]').forEach(e=>e.textContent='◷ '+lef
 /* прокрутка призов */
 const L=160,SP=185;let zoom=1;let pos=0,spin=null,busy=0,pool=[];
 const mod=k=>(k%L+L)%L,rnd=any=>{const a=P.filter(p=>any||p[4]!='v');return a[Math.random()*a.length|0]};
-const grp=p=>isKw(p)?'k':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'t':p[4]=='v'?'v':p[0];
+const grp=p=>isKw(p)?'k':p[0][0]=='t'&&p[4]=='m'&&p[0]!='kland'?'t':p[4]=='v'?'v':isFk(p)?'fk':p[0];
 let strip=[];
 function ok(p,i){for(let j=1;j<=6;j++)for(const q of[strip[mod(i-j)],strip[mod(i+j)]])if(q&&(q==p||j==1&&grp(q)==grp(p)))return 0;return 1}
 function resetReel(){strip=Array(L).fill(0);strip[0]=byId('car');for(let i=1;i<L;i++){const c=P.filter(p=>ok(p,i));strip[i]=c.length?c[Math.random()*c.length|0]:rnd(1)}pos=0}
@@ -53,16 +53,15 @@ function start(){
 }
 /* шнуры с вилками */
 const gm=()=>{const W=$('#cords').clientWidth,r=$('#reel');return{W,cy:r.offsetTop+r.clientHeight/2,tx:W/2-110}};
-function cords(x){const{W,cy}=gm();
- ['L','R'].forEach(k=>{const g=$('#c'+k);g.setAttribute('transform',k=='R'?`translate(${W},0) scale(-1,1)`:'');
-  g.firstElementChild.setAttribute('d',`M-70 ${cy+20} Q${x/2} ${cy+20+40*Math.max(0,1-(x+60)/150)} ${x-46} ${cy}`);
-  g.lastElementChild.setAttribute('transform',`translate(${x},${cy})`)})}
+function cords(x){const{W,cy}=gm(),L=$('#pL'),R=$('#pR'),h=(L.naturalHeight||126)/1.6,w=(L.naturalWidth||538)/1.6,y=cy-.476*h;
+ L.style.height=R.style.height=h+'px';
+ L.style.transform=`translate(${x+10-w}px,${y}px)`;R.style.transform=`translate(${W-x-10}px,${y}px)`}
 function grab(w){
  const{tx}=gm(),t0=performance.now();
  (function st(n){const t=Math.min(1,(n-t0)/1100);cords(18+(tx-18)*(.5-Math.cos(Math.PI*t)/2));if(t<1)requestAnimationFrame(st);else setTimeout(()=>{show(w);cords(-60)},350)})(t0);
 }
 function show(w){
- S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});resetReel();save();
+ if(isFk(w))S.bal+=FK[w[0]];else S.loot.unshift({id:w[0],x:Date.now()+48*36e5,d:new Date().toLocaleDateString('ru-RU')});resetReel();save();
  const st=Array.from({length:12},()=>`<span class="st" style="left:${Math.random()*95}%;top:${Math.random()*90}%;animation-delay:${Math.random()*1.6}s">✦</span>`).join('');
  $('#ov').innerHTML=`<div class="top"><span></span><span></span><button class="ib f" id="x">×</button></div><h1 class="ttl big">${w[1]}</h1><div class="pa">${st}${art(w)}${stk(w)}</div><div class="txt">${desc(w)}</div><button class="more" id="mr">Подробнее о призе</button><button class="yb" id="ag">Поймать ещё за 5 🔌</button>`;
  $('#ov').classList.add('on');$('#p-reel').classList.add('ovl');$('#p-reel').classList.remove('spin');
